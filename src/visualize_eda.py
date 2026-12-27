@@ -28,9 +28,9 @@ def generate_eda_visualizations(data_path: str, output_dir: str):
 
     # Bang mau chuan
     colors = {
-        'Tieu cuc': '#e74c3c',   # Do cam
-        'Tich cuc': '#2ecc71',   # Xanh la
-        'Trung tinh': '#3498db'  # Xanh duong
+        'Tiêu cực': '#e74c3c',   # Do cam
+        'Tích cực': '#2ecc71',   # Xanh la
+        'Trung tính': '#3498db'  # Xanh duong
     }
 
     # -------------------------------------------------------------
@@ -94,7 +94,7 @@ def generate_eda_visualizations(data_path: str, output_dir: str):
     print("[*] Dang xuat Bieu do 3: Ty le cam xuc theo tung ung dung...")
     app_sentiment = pd.crosstab(df['app_name'], df['sentiment'], normalize='index') * 100
     # Dam bao thu tu cot
-    order_cols = [c for c in ['Tieu cuc', 'Trung tinh', 'Tich cuc'] if c in app_sentiment.columns]
+    order_cols = [c for c in ['Tiêu cực', 'Trung tính', 'Tích cực'] if c in app_sentiment.columns]
     app_sentiment = app_sentiment[order_cols]
 
     fig, ax = plt.subplots(figsize=(12, 7))
@@ -161,7 +161,7 @@ def generate_eda_visualizations(data_path: str, output_dir: str):
         wedgeprops=dict(width=0.45, edgecolor='white', linewidth=2),
         textprops=dict(size=11, weight='bold')
     )
-    axs[0, 0].set_title("(A) Phan bo 3 lop nhan cam xuc", fontsize=13, weight='bold')
+    axs[0, 0].set_title("(A) Phan bo 2 lop nhan cam xuc", fontsize=13, weight='bold')
 
     # [0, 1] App counts
     sns.barplot(x=app_counts.values, y=app_counts.index, ax=axs[0, 1], palette="Blues_r", hue=app_counts.index, legend=False)

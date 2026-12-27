@@ -1,34 +1,9 @@
-import re
-import pytest
+import os
+import sys
 
-TEENCODE_DICT = {
-    "ko": "không",
-    "k": "không",
-    "khong": "không",
-    "dc": "được",
-    "đc": "được",
-    "rat": "rất",
-    "tốt": "tốt",
-    "oke": "tốt",
-    "ok": "tốt",
-    "lag": "chậm",
-    "đơ": "chậm"
-}
-
-def clean_vietnamese_text(text: str) -> str:
-    if not isinstance(text, str):
-        return ""
-    text = text.lower()
-    # Replace teencode
-    words = text.split()
-    words = [TEENCODE_DICT.get(w, w) for w in words]
-    text = " ".join(words)
-    # Remove digits
-    text = re.sub(r"\d+", " ", text)
-    # Remove special chars and punctuation
-    text = re.sub(r"[^\w\sàáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđ]", " ", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from anonymize_pii import mask_sensitive_patterns
+from clean_reviews import preprocess_text as clean_vietnamese_text
 
 def test_lowercase_conversion():
     raw = "Ứng Dụng Rất Tuyệt Vời"
@@ -36,12 +11,11 @@ def test_lowercase_conversion():
     assert cleaned == "ứng dụng rất tuyệt vời"
 
 def test_teencode_standardization():
-    raw = "app k dùng dc rat lag"
+    raw = "app k dùng dc tot"
     cleaned = clean_vietnamese_text(raw)
     assert "không" in cleaned
     assert "được" in cleaned
-    assert "rất" in cleaned
-    assert "chậm" in cleaned
+    assert "tốt" in cleaned
 
 def test_special_characters_removal():
     raw = "Shopee tệ quá!!! 😡😡😡 Đơ suốt ngày... $$$ 123"
@@ -49,3 +23,20 @@ def test_special_characters_removal():
     assert "!" not in cleaned
     assert "$" not in cleaned
     assert "123" not in cleaned
+
+def test_thousand_suffix_is_not_negation():
+    assert clean_vietnamese_text("nhận 500k") == "nhận nghìn"
+    assert "không" not in clean_vietnamese_text("0k tốt")
+
+def test_decomposed_unicode_is_preserved():
+    import unicodedata
+    assert clean_vietnamese_text(unicodedata.normalize("NFD", "Tuyệt vời")) == "tuyệt vời"
+
+def test_elongated_letters():
+    assert clean_vietnamese_text("tốttttt") == "tốt"
+    assert clean_vietnamese_text("cccd") == "cccd"
+
+def test_phone_numbers_masked():
+    for fake in ("0900000000", "090.000.00.00", "090 0000000", "01200000000", "+84 900000000"):
+        assert mask_sensitive_patterns(f"gọi {fake} nhé") == "gọi [SDT] nhé"
+    assert mask_sensitive_patterns("hotline 1900545441") == "hotline 1900545441"

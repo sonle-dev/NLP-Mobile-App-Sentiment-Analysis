@@ -14,12 +14,18 @@ import pandas as pd
 if sys.platform == 'win32':
     sys.stdout.reconfigure(encoding='utf-8')
 
+PHONE_PATTERN = re.compile(
+    r'(?<![\dA-Za-z])(?:\+84[\s.\-]?|0)(?:1(?:[\s.\-]?\d){9}|[35789](?:[\s.\-]?\d){8})(?!\d)'
+)
+
 def mask_sensitive_patterns(text: str) -> str:
     """Che giau so dien thoai va email xuat hien trong noi dung danh gia."""
     if not isinstance(text, str):
         return ""
-    # Che so dien thoai di dong Viet Nam (dau so 03, 05, 07, 08, 09 kem 8 chu so)
-    text = re.sub(r'(03|05|07|08|09)\d{8}', '[SDT]', text)
+    # Link gioi thieu MoMo chua so dien thoai ma hoa base64 -> che ca link
+    text = re.sub(r'https?://\S*(?:referral|page\.link)\S*', '[LINK]', text)
+    # So di dong Viet Nam (0x / +84x, 10 so; dau 01 cu 11 so), cho phep dau cham, cach, gach giua cac chu so
+    text = PHONE_PATTERN.sub('[SDT]', text)
     # Che dia chi email
     text = re.sub(r'[\w\.-]+@[\w\.-]+\.\w+', '[EMAIL]', text)
     return text
@@ -56,3 +62,5 @@ if __name__ == "__main__":
     raw_path = os.path.join(base_dir, "data", "app_reviews_raw.csv")
     anon_path = os.path.join(base_dir, "data", "app_reviews_anonymized.csv")
     anonymize_dataset(raw_path, anon_path)
+    # app_reviews.csv la ban sao cua tap da an danh (notebook cu doc file nay)
+    anonymize_dataset(raw_path, os.path.join(base_dir, "data", "app_reviews.csv"))

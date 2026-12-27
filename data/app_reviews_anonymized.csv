@@ -1,4 +1,4 @@
-﻿review_id,app_name,platform,rating,sentiment,content,thumbs_up,review_date
+review_id,app_name,platform,rating,sentiment,content,thumbs_up,review_date
 5800709584,Agribank,App Store,5,Tích cực,Người dùng Agribank. Ứng dụng thật tiện ích và tuyệt vời với tất cả mọi người. Mình cảm thấy hài lòng với ứng dụng của ngân hàng Agribank,0,2020-04-12 12:33:57
 3875076399,Agribank,App Store,5,Tích cực,"Người dùng Agribank. Mục thông báo biến động số dư trong app cũng ổn mà, bấm vào 1 phát là tra được số dư",0,2019-03-13 03:01:30
 5822273640,Agribank,App Store,5,Tích cực,"Bản nâng cấp đang giá. Ngân hàng agribank đã biết lắng nghe khách hàng, 16/4/2020 đã thêm chức năng tiền gửi online giống dịch vụ của các ngân hàng khác",0,2020-04-17 00:47:27
@@ -5331,15 +5331,15 @@ ba9d14f3-4892-4aed-9870-6826c0c50f9e,MB Bank,Google Play,4,Tích cực,rất too
 2405e5e1-d888-4805-a61a-3630eb271a7a,MB Bank,Google Play,1,Tiêu cực,Quét QR toàn tự thoát lag như l,0,2026-09-26 22:03:32
 fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rất thích ứng dụng này,0,2026-09-26 21:17:04
 2ac79344-1e50-41cb-bcd9-ded030c13ee1,MB Bank,Google Play,5,Tích cực,Sách,0,2026-09-26 20:56:02
-13880646521,MoMo,App Store,4,Tích cực,Ứng dụng hiện đại. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “084.559.84.86” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-03-24 03:15:08
+13880646521,MoMo,App Store,4,Tích cực,Ứng dụng hiện đại. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “[SDT]” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-03-24 03:15:08
 5197889151,MoMo,App Store,1,Tiêu cực,"Cần câu trả lời. Rút tiền về ngân hàng thì bảo thất bại nhưng vẫn trừ tiền , báo cáo lên thì tình trạng đang xử lý nhưng đợi mòn mõi vẫn không thấy tiền đâu!! Gọi lên tổng đài thì bảo là nếu gấp thì lấy tiền mặt hay thẻ ngân hàng ra dùng :) Vậy cho hỏi tải ví về làm gì vậy ạ? Sao app bị lỗi cứ ngày này qua tháng nọ không hết lỗi? Tiền không thấy mà cứ lỗi lỗi mãi",0,2019-11-26 03:46:23
 6343702283,MoMo,App Store,1,Tiêu cực,"Giao dịch đang dc xử lý. Bực k thể chịu được cần ck gấp mới dùng Momo, phí đã cao, ck xong thẻ bị trừ ng bán k nhận dc tiền, ví cx k hiện số tiền đã nạp. Gdich kêu đang dc xử lý, gọi lên tổng đài k ai nghe 2 ngày trời. App hiển thị xử lý trong 48h, gọi mãi có ng nghe thì kêu 5 ngày. Nhỡ hết công việc của ng ta. Hỏi là thế tiền về tk ng ck hay ng nhận để còn biết mà ck lại hay ko, thì kêu bọn em k biết :) k thể thông cảm nổi cho sự thiếu chuyên nghiệp này",0,2020-08-21 05:16:05
 5648771024,MoMo,App Store,1,Tiêu cực,Ức chế. Nuốt tiền tài khoản NH mà ko + tiền trong tk momo. Yêu cầu hỗ trợ thì phải chờ 48h,0,2020-03-12 05:33:09
 6144308121,MoMo,App Store,1,Tiêu cực,"Chuyển tiền. Hạng vàng rồi. Chuyển tiền qua ngân hàng vẫn lấy phí?? Trong chỗ Đặc quyền dành cho thành viên vàng có ghi rõ ràng: Chuyển tiền miễn phí. Và chuyển tiền 2tr, phí 16k. Điểm cũng chỉ để cho có, có cái khuyến mãi nào phù hợp để dùng đâu?",0,2020-07-01 13:51:01
 4011184558,MoMo,App Store,1,Tiêu cực,"Cảm giác như lừa đảo. Bày ra cả đống địa điểm rút nạp tiền nhưng đến nơi thì chỉ đồng ý nạp, ko cho rút. Tổng đài hay hotline đều phải chờ rất lâu ko có người cả lời. Đề nghị mọi người cân nhắc kĩ trước khi down app",0,2019-04-14 11:41:56
-14054486092,MoMo,App Store,4,Tích cực,Rất tốt. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “084.559.84.86” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-05-12 00:42:03
+14054486092,MoMo,App Store,4,Tích cực,Rất tốt. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “[SDT]” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-05-12 00:42:03
 5199108968,MoMo,App Store,1,Tiêu cực,ứng dụng kém. liên kết ngân hàng nhận quà 500k thì toàn quà tào lao k có tác dụng đóng thử 100k tiền trả góp thì tiền mất mà nợ vẫn còn nguyên lừa đảo,0,2019-11-26 11:39:31
-14058520152,MoMo,App Store,4,Tích cực,Ứng dụng hay. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “084.559.84.86” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-05-13 03:37:44
+14058520152,MoMo,App Store,4,Tích cực,Ứng dụng hay. 1.Tải và đăng ký Ví MoMo (Sđt bắt buộc trùng với sđt đky tại ngân hàng) 2.Nhập Mã Giới Thiệu/Mã khuyến mãi “[SDT]” để nhận 1000k 3.Liên kết ngân hàng và NẠP TIỀN VÀO VÍ tối thiểu 10.000đ từ nguồn tiền ngân hàng vừa liên kết (riêng ngân hàng Agribank cần nạp 50k)và bắt đầu tận hưởng gói quà 1000k nhé. P/s: Các bước hướng dẫn trên có thể thay đổi tuỳ vào thời điểm momo. Chủ yếu các bạn làm theo trình tự của thông báo tự động của Momo sẽ thành công ---Nhanh tay tạo ví nhận 1000k—-,0,2026-05-13 03:37:44
 5286022721,MoMo,App Store,1,Tiêu cực,"App lớn mà lắm lỗi quá rồi. Nhập mã ưu đãi SPOTIFY không được! Nhập AGODA không được! Toàn thông báo đã có lỗi xảy ra, xin thử lại sau! Thử lại bao lần! Mất thời gian quá! Thông báo cũng như không mà quảng cáo cứ đập vào mặt! Gì vậy?",0,2019-12-18 07:02:41
 3849421610,MoMo,App Store,1,Tiêu cực,"Quá tệ. App bị lỗi truy cập nhiều lần, thực hiện giao dịch rất lâu, lỗi liên tục",0,2019-03-06 13:57:52
 3865220737,MoMo,App Store,1,Tiêu cực,Dịch vụ CSKH quá kém. Tôi báo cho tổng đài là ví của tôi không liên kết được với Vietinbank vậy là mấy bạn nói chuyển qua bộ phận kỹ thuật xử lý Hơn 1 tuần trôi qua mấy bạn vẫn không giải quyết được. Khó quá thì dẹp luôn cái ứng dụng đi. Quá kém,0,2019-03-10 11:51:53
@@ -5361,7 +5361,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 6940203711,MoMo,App Store,2,Tiêu cực,Some features are not stable. Please do not push a feature which is unable to use. Bad experience,0,2021-02-01 12:27:05
 4852140236,MoMo,App Store,5,Tích cực,Rất tiện lợi. Rất tiện lợi,0,2019-09-28 10:24:54
 7495500576,MoMo,App Store,1,Tiêu cực,Thuê Ngọc Trinh làn KOL là xoá app.. Xoá app sau khi thấy book NT làm KOL,0,2021-06-23 03:26:06
-11047860281,MoMo,App Store,5,Tích cực,"Tốttttt. ﻿﻿﻿Tải và đăng ký Ví MoMo (Bắt buộc Sđt trùng với số điện thoại đăng ký ngân hàng) ﻿﻿﻿Nhập Mã Giới Thiệu ""0947.964.694"" vào ô ""Nhập mã ưu đãi "" ở mục ""ƯU ĐÃI"" để nhận 800k ﻿﻿﻿Chọn ngân hàng để liên kết và nạp vào ví momo 10k ﻿﻿﻿gồm 2 nhiệm vụ nhỏ để nâng cấp quà xịn 800k. Làm trong vòng 1 tuần. Sau 1 tuần sẽ không nhận quà này. ﻿NV1: chụp hình CMND/CCCD và xác thực khuôn mặt ﻿NV2: Thanh toán thành công 1 giao dịch khác nhau từ 50k và không sử dụng thẻ quà giảm giá (chỉ chấp nhận giao dịch ""lần đầu tiên"" khi các bạn thanh toán hóá đơn điện, nước, internet, thanh toán truyền hình)",0,2024-03-15 18:06:08
+11047860281,MoMo,App Store,5,Tích cực,"Tốttttt. ﻿﻿﻿Tải và đăng ký Ví MoMo (Bắt buộc Sđt trùng với số điện thoại đăng ký ngân hàng) ﻿﻿﻿Nhập Mã Giới Thiệu ""[SDT]"" vào ô ""Nhập mã ưu đãi "" ở mục ""ƯU ĐÃI"" để nhận 800k ﻿﻿﻿Chọn ngân hàng để liên kết và nạp vào ví momo 10k ﻿﻿﻿gồm 2 nhiệm vụ nhỏ để nâng cấp quà xịn 800k. Làm trong vòng 1 tuần. Sau 1 tuần sẽ không nhận quà này. ﻿NV1: chụp hình CMND/CCCD và xác thực khuôn mặt ﻿NV2: Thanh toán thành công 1 giao dịch khác nhau từ 50k và không sử dụng thẻ quà giảm giá (chỉ chấp nhận giao dịch ""lần đầu tiên"" khi các bạn thanh toán hóá đơn điện, nước, internet, thanh toán truyền hình)",0,2024-03-15 18:06:08
 12621011842,MoMo,App Store,1,Tiêu cực,Bản cập nhật bị lỗi. App lỗi bị văng ra liên tục. Liên hệ cskh không được. Bị lỗi không biết tìm ai để hỗ trợ,0,2025-05-05 04:35:40
 12619497869,MoMo,App Store,1,Tiêu cực,"Crashed. Phiên bản 4.2.17 bị lỗi khi mở app MoMo, thiết bị iPhone 15 pro max, iOS bản 17.7.2",0,2025-05-04 18:26:44
 12619290324,MoMo,App Store,1,Tiêu cực,"Lỗi phiên bản 4.2.17. Sau khi update momo lên bản 4.2.17 ngày hôm nay 5.5.2025 không vào đc app nữa, cứ ấn vào app là lại bị đẩy thoát ra màn hình chính luôn? Yêu cầu kiểm tra lại app",0,2025-05-04 17:20:59
@@ -5395,7 +5395,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 9879327878,MoMo,App Store,1,Tiêu cực,Tự trừ tiền khách hàng. Tự chuyển tiền của khách từ Ngân hàng sang momo để thanh toán hoá đơn không thông qua người dùng ví. Trong khi người dùng k cài đặt uỷ quyền thanh toán cũng như nạp tiền tự động. Cho 1 sao xoá app,0,2023-05-01 00:45:18
 9281358968,MoMo,App Store,1,Tiêu cực,"Quá hiện đại. Siêu ứng dụng hiện đại, chuyển tiền 30p văng 5 lần",0,2022-11-12 11:17:29
 9281046398,MoMo,App Store,1,Tiêu cực,"Lag ko dùng được. Càng ngày càng lag, 3-4 tháng chưa thấy cải thiện, k chấp nhận được",0,2022-11-12 09:08:59
-5410285620,MoMo,App Store,5,Tích cực,Nhập mã nhận ngay quà to. https://momo.vn:4445/referral/MDk4NzA3ODM0MyZsaXhpMjAxOQ==,0,2020-01-16 10:57:34
+5410285620,MoMo,App Store,5,Tích cực,Nhập mã nhận ngay quà to. [LINK],0,2020-01-16 10:57:34
 5375757989,MoMo,App Store,1,Tiêu cực,Không hài lòng. Xác thực bằng cmnd mãi ko đc. Vào tk thấy ghi chuyển tiền miễn phí nhưng lại tốn thêm tiền khi chuyển khoản :))),0,2020-01-08 11:02:35
 3933864861,MoMo,App Store,5,Tích cực,Thu Ruồi. Càng giống với ngân hàng nên chọn momo chắc ăn nhất,0,2019-03-27 17:46:09
 3825058915,MoMo,App Store,1,Tiêu cực,Rio. It’s bad,0,2019-02-28 17:16:17
@@ -5414,7 +5414,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 3075081020,MoMo,App Store,4,Tích cực,Thẻ games. Thẻ games ad ơi cập nhật lại đi cho thẻ games online vào đi,0,2018-08-17 02:25:01
 3196645296,MoMo,App Store,5,Tích cực,Rất tốt. Ok,0,2018-09-16 17:17:47
 3099005903,MoMo,App Store,5,Tích cực,Quá tốt quá đep. Cần thêm dịch vụ nạp tiền vào momo bằng thẻ điện thoại,0,2018-08-22 11:52:34
-3067851341,MoMo,App Store,5,Tích cực,"Ai chưa liên kết thẻ ngân hàng thì nhập mã 01263148880 giúp mình nhé, bạn và mình sẽ nhận đc 100k. Mình ms chia sẻ lần đầu",0,2018-08-15 12:35:00
+3067851341,MoMo,App Store,5,Tích cực,"Ai chưa liên kết thẻ ngân hàng thì nhập mã [SDT] giúp mình nhé, bạn và mình sẽ nhận đc 100k. Mình ms chia sẻ lần đầu",0,2018-08-15 12:35:00
 2979468290,MoMo,App Store,5,Tích cực,Nhận xet. Tốt,0,2018-07-27 22:16:46
 3045734100,MoMo,App Store,3,Tiêu cực,Thẻ game. Tôi không thấy chỗ hỗ trợ mua thẻ game như app trên CH play,0,2018-08-10 16:23:41
 2991871071,MoMo,App Store,3,Tiêu cực,Chưa có liên kết với DongABank. Chưa có liên kết với DongABank,0,2018-07-30 13:08:04
@@ -5859,7 +5859,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 10942508374,MoMo,App Store,5,Tích cực,Tải app. Xao mình ko tải được phiên bản cũ ạ,0,2024-02-15 19:56:46
 10931767258,MoMo,App Store,1,Tiêu cực,App hay giật lag và tự thoát app dù đang thao tác. App hay giật lag và tự thoát app dù đang thao tác. Phát cáu lên,0,2024-02-12 19:55:20
 10918752871,MoMo,App Store,1,Tiêu cực,Lừa đảo để lấy thông tin. Trước tiên tôi nói các bạn biết không nên mở ví hay vay qua ứng dụng momo làm gì kiếm công ty tài chính gi đó uy tín mà vay còn bên momo nó trả đúng ngày nó vẫn cho nợ chú ý bình thường thôi tôi bị rồi nên tôi mới lên đây đăng bài nói các bạn biết nên né,0,2024-02-09 08:11:26
-10915537939,MoMo,App Store,5,Tích cực,Quét mã nhận 100k. Lì xì đầu năm Link giới thiệuhttps://momoapp.page.link/qk5hzyDJpUkwzFmE7,0,2024-02-08 11:08:45
+10915537939,MoMo,App Store,5,Tích cực,Quét mã nhận 100k. Lì xì đầu năm Link giới thiệu[LINK],0,2024-02-08 11:08:45
 10910435415,MoMo,App Store,1,Tiêu cực,"Từ 1 ứng dụng tốt thành 1 ứng dụng tệ. Trước đây tôi rất thích dùng momo vì nhanh và tiện lợi. Dạo gần đây momo bỏ rơi giá trị cốt lõi của mình là thanh toán, mà tập trung quá nhiều vào phần game, làm app nặng, lag, crash, chạy không được. Tôi dùng điện thoại cũ, mở lên pin tuột ầm ầm mà màn hình treo hoặc crash, đơ liên tục. Từ 1 ứng dụng rất tốt, momo bây giờ thành 1 ứng dụng tệ quá rồi. Thua các app thanh toán của các ngân hàng",0,2024-02-07 01:30:42
 10905682053,MoMo,App Store,1,Tiêu cực,Ap như lol. Vào ap chưa dc 3p văng ap déo đáng để sài,0,2024-02-05 19:24:51
 10904786985,MoMo,App Store,1,Tiêu cực,"app càng lúc càng nặng, crash thường xuyên. như tít mỗi bản cập nhật mới đều nhiều tính năng hơn nhưng cũng gây giật lag nhiều hơn",0,2024-02-05 14:28:47
@@ -6132,7 +6132,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 6180780930,MoMo,App Store,5,Tích cực,"Crash App. Có ai như mình không, mới cập nhật app trên ios 13.5.1 thì bị crash app :3",0,2020-07-10 11:48:28
 6175847773,MoMo,App Store,5,Tích cực,5 sao. hàng Việt chất lượng siêu việt,0,2020-07-09 09:11:57
 6166964190,MoMo,App Store,4,Tích cực,Góp ý. Ở iphone khi ấn 3D touch nên thêm 3 mục hiện ra để thuận tiện hơn trong thanh toán: - quét qr - mã thanh toán - mã nhận tiền,0,2020-07-07 06:11:42
-6168484902,MoMo,App Store,5,Tích cực,https://momo.vn:4445/referral/MDE2MzM3MjYwMTYmbGl4aTIwMTk=. Cùng nhấn vào để nhận quà nào 💖,0,2020-07-07 14:43:28
+6168484902,MoMo,App Store,5,Tích cực,[LINK] Cùng nhấn vào để nhận quà nào 💖,0,2020-07-07 14:43:28
 6072800779,MoMo,App Store,4,Tích cực,"Momo. Ứng dụng dễ sử dụng, tiện lợi khi giao dịch",0,2020-06-14 01:11:14
 6164333323,MoMo,App Store,5,Tích cực,Vẫn cho 5 sao. Momo xem lại giúp mình vì load rất lâu khi nhận bước,0,2020-07-06 14:21:11
 6142714629,MoMo,App Store,2,Tiêu cực,App càng ngày càng hay gặp lỗi. Thanh toán bình thường qua QR code thì ít gặp lỗi. Nhưng thanh toán cho ứng dụng thứ 3 thường xuyên gặp lỗi trừ tiền nhưng lại báo không thành công! Hay gửi mail linh tinh. Không thấy setting nào tắt gửi mail hoặc do dấu quá kỹ => làm phiền người dùng. Giao diện quá rối mắt. Xin phép xoá luôn ứng dụng!,0,2020-07-01 05:12:01
@@ -6183,13 +6183,13 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 5869079656,MoMo,App Store,1,Tiêu cực,chất lượng dịch vụ quá tệ. Chỉ có 1 giao dịch bị lỗi mà gọi điện lên tổng đài mất mấy ngày với hàng chục cuộc gọi mới gặp được tổng đài viên. Trả lời thì vòng vo. Sau 5 ngày mới giải quyết giao dịch trong khi đó mình đang có công chuyện rất gấp. Bạn mình cũng bị mất tiền mà k lấy lại được. Mọi người nên cảnh giác k nên sử dụng app,0,2020-04-27 03:29:00
 5825334724,MoMo,App Store,4,Tích cực,"Tôi nhận được thông báo đã nhận được 500k,khi làm đầy đủ các bước.Tôi không biết mở quà đó ở đâu. Mong nhận được quà",0,2020-04-17 15:41:19
 5865341189,MoMo,App Store,5,Tích cực,Rất tốt. Mong sẽ phát triển bền vững vì ứng dụng rất tiện lợi,0,2020-04-26 07:17:44
-5856951067,MoMo,App Store,5,Tích cực,Tặng 1 triệu vào ví momo. https://momo.vn:4445/referral/MDk2ODUxOTIzMCZsaXhpMjAxOQ== vào link và làm theo đăng ký momo nhé m.n ơi,0,2020-04-24 11:05:44
+5856951067,MoMo,App Store,5,Tích cực,Tặng 1 triệu vào ví momo. [LINK] vào link và làm theo đăng ký momo nhé m.n ơi,0,2020-04-24 11:05:44
 5847456738,MoMo,App Store,5,Tích cực,Le quả. App tốt,0,2020-04-22 09:49:11
 5844341329,MoMo,App Store,1,Tiêu cực,👍. 👍,0,2020-04-21 16:53:21
 5818116800,MoMo,App Store,4,Tích cực,Bán thẻ Garena. Mong NPH thêm tính năng mua thẻ Garena trên cả Appstore và CHplay. Chứ thời buổi này mua thẻ đt quá dễ dàng rồi. Nên ứng dụng nào mua thẻ Garena dễ sẽ hấp dẫn người tiêu dùng hơn thôi,0,2020-04-16 03:56:29
 5822757933,MoMo,App Store,5,Tích cực,Yêu momo. Nhanh dễ dàng .. bảo mật tốt . ❤️❤️❤️,0,2020-04-17 03:08:07
 5820242114,MoMo,App Store,5,Tích cực,Hay. Rat tien dung,0,2020-04-16 14:42:20
-5810561455,MoMo,App Store,5,Tích cực,Sao https://momo.vn:4445/referral/MDk3MTc5ODQ2NyZsaXhpMjAxOQ== để được ưu đãi 1.000.000đ. Hay,0,2020-04-14 14:44:37
+5810561455,MoMo,App Store,5,Tích cực,Sao [LINK] để được ưu đãi 1.000.000đ. Hay,0,2020-04-14 14:44:37
 5810101841,MoMo,App Store,5,Tích cực,LIÊN KẾT ĐÔNG Á BANK. Ứng dụng tốt. Tuy nhiên liên kết Đông Á vẫn chưa có. Hy vọng ad sớm liên kết,0,2020-04-14 12:46:04
 5801628753,MoMo,App Store,5,Tích cực,🙃. Hi vọng momo có thêm phần nạp tiền từ tiền điện thoại tới ví momo,0,2020-04-12 16:46:38
 5788932717,MoMo,App Store,5,Tích cực,Muốn mua game với app :((. Cho em hỏi là bao giờ MoMo ra mắt tính năng nạp vào ví bằng thẻ cào ạ?,0,2020-04-10 03:16:40
@@ -6218,7 +6218,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 5642257255,MoMo,App Store,5,Tích cực,5sao. Rất tiện lợi.có lúc bị quên mk gọi td gần 12 giờ khuya rồi mà vẫn còn nv trực tổng đài.rất hài lòng,0,2020-03-10 16:46:48
 5636781244,MoMo,App Store,5,Tích cực,Đăng nhập sđt. Vào nhập sđt nó gửi mã bằng cách gọi điện cho mình nhưng mới bắt máy thì nó thoát ra ngoài bắt đợi 1p nữa cứ làm mãi nhưng ko dc chán ghê,0,2020-03-09 11:35:45
 5628950877,MoMo,App Store,1,Tiêu cực,??. Tại sao IOS k thể mua đc thẻ game??,0,2020-03-07 16:11:05
-5624072518,MoMo,App Store,5,Tích cực,https://momo.vn:4445/referral/MDEyMDMwMzk4MTgmbGl4aTIwMTk=. https://momo.vn:4445/referral/MDEyMDMwMzk4MTgmbGl4aTIwMTk=,0,2020-03-06 14:28:25
+5624072518,MoMo,App Store,5,Tích cực,[LINK] [LINK],0,2020-03-06 14:28:25
 5622881991,MoMo,App Store,5,Tích cực,iphone. sao mình sài iphone đẫ cập nhật phần mềm sao mình k thấy tính năng mua thẻ game ạ !,0,2020-03-06 08:47:44
 5619101383,MoMo,App Store,5,Tích cực,"Góp ý. Cần thêm tính năng mua thẻ game trên hệ điều hành Ios (thẻ zing, ...) Cảm ơn ad",0,2020-03-05 11:20:14
 5597197104,MoMo,App Store,4,Tích cực,"Thêm tính năng. App cần bổ sung thêm tính năng xác nhận giao dịch qua mã OTP gửi về sđt đã đăng ký để đảm bảo tính an toàn. Vì nếu ai biết mật khẩu Momo thì đăng nhập vào chuyển tiền rất dễ, còn nếu có mật khẩu momo mà không có số điện thoại thì không thể thực hiện giao dịch được. Trân trọng!",0,2020-02-29 15:18:46
@@ -6227,7 +6227,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 5611328783,MoMo,App Store,5,Tích cực,Rất tiện lợi. Hộ trợ thanh toán cho nhiều nguồn khác nhau,0,2020-03-03 16:31:12
 5607374335,MoMo,App Store,3,Tiêu cực,Mong xóm ra mắt tính năng. Wed khá hay nhưng không có thể nạp card vào ví để thanh toán game,0,2020-03-02 18:59:12
 5606247084,MoMo,App Store,5,Tích cực,Good app. Là ứng dụng tốt,0,2020-03-02 13:09:29
-5606130290,MoMo,App Store,5,Tích cực,A.... Đăng kí nhập mã để được tặng thẻ 50k https://momo.vn:4445/referral/MDE2OTg2MDg5NzImbGl4aTIwMTk=,0,2020-03-02 12:39:22
+5606130290,MoMo,App Store,5,Tích cực,A.... Đăng kí nhập mã để được tặng thẻ 50k [LINK],0,2020-03-02 12:39:22
 5604301556,MoMo,App Store,1,Tiêu cực,"Vấn đề hỗ trợ khách hàng. Số hotline CSKH của momo không có nhân viên tiếp nhận trực tiếp, nên khi xảy ra sự cố thì phải chờ hệ thống tự xử lý rất lâu. Điển hình là sự cố rút tiền không thành công mà vẫn bị trừ tiền, đã report nhưng sau 48 giờ hệ thống vẫn chưa hoàn tiền lại??? Mình muốn liên hệ trực tiếp thì phải đến tận trụ sở à??",0,2020-03-02 03:24:15
 5602459981,MoMo,App Store,3,Tiêu cực,up. ung dụng này ko hổ trợ bên nước ngoài ak admim,0,2020-03-01 16:59:50
 5596887524,MoMo,App Store,5,Tích cực,Gd. 500k gd oi,0,2020-02-29 14:02:49
@@ -6296,9 +6296,9 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 5542364933,MoMo,App Store,5,Tích cực,Good. Thêm cái nạp tiền bằng thẻ điện thoại là ok,0,2020-02-17 07:11:40
 5533603090,MoMo,App Store,1,Tiêu cực,"Lắc xì. Lắc xì của momo là 1 phần cực kỳ tệ. Mua bán lừa gạt khắp nơi, thường xuyên bị đơ, lag, đã giới thiệu thành công nhưng không được quà gì. Tóm lại là lừa gạt đó mà",0,2020-02-15 08:57:22
 5532640933,MoMo,App Store,5,Tích cực,Hay qua. Dinh và tuyết với,0,2020-02-15 03:45:32
-5530894716,MoMo,App Store,5,Tích cực,Nhận 500k. Nhận 500k cùng tôi nào https://momo.vn:4445/referral/MDg2MjIzOTY4MSZsaXhpMjAxOQ==,0,2020-02-14 16:48:53
+5530894716,MoMo,App Store,5,Tích cực,Nhận 500k. Nhận 500k cùng tôi nào [LINK],0,2020-02-14 16:48:53
 5528343391,MoMo,App Store,5,Tích cực,App. Ok hay Lắm ạ,0,2020-02-14 04:18:54
-5527939143,MoMo,App Store,5,Tích cực,Lắc momo. https://momo.vn:4445/referral/MDg2OTE3MzEyOSZsaXhpMjAxOQ== Mã giới thiệu [SDT],0,2020-02-14 02:12:42
+5527939143,MoMo,App Store,5,Tích cực,Lắc momo. [LINK] Mã giới thiệu [SDT],0,2020-02-14 02:12:42
 5526695402,MoMo,App Store,5,Tích cực,Quá tốt. Tôi rất thích,0,2020-02-13 18:06:19
 5526482937,MoMo,App Store,5,Tích cực,Tôt. Nhiêu uu đai,0,2020-02-13 16:53:42
 5526343390,MoMo,App Store,5,Tích cực,"Cùng chia 10 tỷ. Ai đổi linh thú, xin lh sdt [SDT] để cùng chia nào",0,2020-02-13 16:09:12
@@ -6312,7 +6312,7 @@ fed70127-0115-4bf9-8465-e0a616426108,MB Bank,Google Play,5,Tích cực,tôi rấ
 5522320418,MoMo,App Store,5,Tích cực,Qua tốn. Tốn quá,0,2020-02-12 17:39:08
 5516086342,MoMo,App Store,4,Tích cực,Haha. Toàn mấy thanh niên viết quà ưu đãi để nhận 100k,0,2020-02-11 08:43:15
 5521445870,MoMo,App Store,5,Tích cực,Cho vay trả góp [SDT]. Cho vay trả góp [SDT] Gọi là có tiền,0,2020-02-12 13:39:34
-5521124202,MoMo,App Store,5,Tích cực,Cam kết nhận 500k nhanh tay lên bạn ơi. Đầu tiên các bạn tải app ví momo về. Sau đó các bạn đăng ký bằng số điện thoại. Rồi vào mục khuyến mãi nhập mã khuyến mãi 01299643331 rồi các bạn hãy liên kết với ngân hàng và nạp vào 10k. Như thế các bạn sẽ được 500k vào trong tài khoản,0,2020-02-12 12:18:22
+5521124202,MoMo,App Store,5,Tích cực,Cam kết nhận 500k nhanh tay lên bạn ơi. Đầu tiên các bạn tải app ví momo về. Sau đó các bạn đăng ký bằng số điện thoại. Rồi vào mục khuyến mãi nhập mã khuyến mãi [SDT] rồi các bạn hãy liên kết với ngân hàng và nạp vào 10k. Như thế các bạn sẽ được 500k vào trong tài khoản,0,2020-02-12 12:18:22
 5520441833,MoMo,App Store,5,Tích cực,Change avatar profile. Sao mình đổi hình đại diện hoài không được. Đổi thì nó nhảy lại cái cũ. Tắt app mở lại vẫn bị. Mình xài IOS 13.3.1. Có thể fix lỗi này giúp mình được không? Thanks team,0,2020-02-12 08:49:58
 5519832923,MoMo,App Store,5,Tích cực,Nhập mã [SDT] để nhận ưu đãi. Nhập ngay mã [SDT] vào phần ưu đã của ví momo để nhận ưu đã nhé!,0,2020-02-12 05:38:49
 5519559341,MoMo,App Store,5,Tích cực,Nhận 1 triệu đồng khi nhập mã giới thiệu [SDT]. Liên kết ngân hàng và nhập mã [SDT] để được nhận 1 triệu đồng nhé mn,0,2020-02-12 04:12:33
@@ -8503,7 +8503,7 @@ cf72cc80-5b5b-4628-b388-6fd42d94167f,MoMo,Google Play,1,Tiêu cực,đã hủy g
 7643512054,Shopee,App Store,1,Tiêu cực,Sad. Đại trà càng ngày càng tồi,0,2021-08-01 17:11:21
 7641922645,Shopee,App Store,1,Tiêu cực,"Giao hàng chậm, không có địa chỉ rỏ ràng, số điện thoại. Người mua ko dc lựa chọn đơn vị giao hàng trong một số sản phẩm. Mặc định là shoppe express Đã là đơn vị vẫn chuyển nên cập nhật địa chỉ cụ thể. Chờ shipper giao biết bao giờ. Tất cả các đơn vị vận chuyển đều có địa chỉ cụ thể bưu cục, tại sao shoppe éxpress lại ko có, gian dối tình trạng đơn hàng nên ko để địa chỉ cho khách hàng tự lấy hàng hay sao? Giao hàng còn chậm hơn lazada",0,2021-08-01 08:18:27
 7641671698,Shopee,App Store,1,Tiêu cực,"Không hỗ trợ ng mua. Bỏ tiền ra truyền thông cho cố là giao hàng đầy đủ mua dịch nhưng tới đơn hàng của mình lại xử lý chậm, tự động huỷ mà k báo trước. Trong khi đó, khu vực mình hoàn toàn k bị phong toả. Tức cái lồng ngực",0,2021-08-01 06:41:27
-7639546596,Shopee,App Store,1,Tiêu cực,"Bên vận chuyển của shopee quá tệ!. Bưu cục vận chuyển của shopee express tại Đan Phượng Hà Nội shiper sđt 039 5850426 không hề giao hàng mà tự ý huỷ đơn khách hàng! Shopee ko có hướng xử lý phù hợp để bảo vệ quyền lợi người mua, thật sự thất vọng!!!",0,2021-07-31 15:30:55
+7639546596,Shopee,App Store,1,Tiêu cực,"Bên vận chuyển của shopee quá tệ!. Bưu cục vận chuyển của shopee express tại Đan Phượng Hà Nội shiper sđt [SDT] không hề giao hàng mà tự ý huỷ đơn khách hàng! Shopee ko có hướng xử lý phù hợp để bảo vệ quyền lợi người mua, thật sự thất vọng!!!",0,2021-07-31 15:30:55
 7622289395,Shopee,App Store,5,Tích cực,"Shoppe Exp. Độc chiếm giao hàng 1 mình, giam đơn không giao. Treo đơn tận 1 tháng trời, nhận đủ đown hàng xoá app không mua bên này nữa. Thất vọng vì cách làm việc",0,2021-07-27 03:37:07
 7631146210,Shopee,App Store,1,Tiêu cực,Fix lỗi tiềm kiếm đi. Mỗi lần mình tiềm sản phẩm mà giới hạn trong HCM là sẽ báo ko có sản phẩm nào hết,0,2021-07-29 12:10:45
 7622721229,Shopee,App Store,1,Tiêu cực,"Độc quyền. Độc quyền đơn vị vận chuyển, giữ hàng mãi không giao, để nghị đổi lại chọn lựa đơn vị vận chuyển như cũ",0,2021-07-27 06:39:04

@@ -27,6 +27,25 @@ Mô hình được chọn theo Macro F1 trên tập Validation ở lần chạy 
 
 Ba mô hình tiền huấn luyện được chạy thêm với hai hạt giống khác. Trung bình trên Validation, ViSoBERT (92,92%) và PhoBERT (92,95%) ngang nhau; trên Test, ViSoBERT cao hơn ở cả 3 lần chạy (trung bình 92,62% so với 91,95%).
 
+## Máy biết khi nào không chắc chắn
+
+Mô hình chuyển những câu khó nhất cho người đọc thay vì đoán bừa. Ngưỡng được chọn trên tập Validation rồi áp dụng lên tập Test.
+
+| | Bắt mô hình trả lời hết | Chuyển khoảng 10% câu khó |
+|---|---:|---:|
+| Số câu chuyển cho người đọc | 0 | 233 (11,0%) |
+| Tỷ lệ sai của phần mô hình trả lời | 5,42% | **2,38%** |
+| Số lỗi chặn được | 0/115 | **70/115** |
+
+![Trang máy biết nghi ngờ](reports/figures/bao_cao/demo_nghi_ngo.png)
+
+Nhóm cũng tự viết Logistic Regression bằng NumPy để kiểm tra cách thuật toán học: kết quả giống scikit-learn ở 2.117/2.120 câu Test.
+
+```bash
+python src/nghi_ngo.py         # Tính lại bảng trên
+python src/logistic_numpy.py   # Logistic Regression tự viết
+```
+
 ## Dữ liệu
 
 - **8 ứng dụng:** Shopee, ShopeeFood, Grab, MB Bank, Agribank, MoMo, ZaloPay, TikTok.
@@ -53,9 +72,9 @@ pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-Mở `http://localhost:8501`. Demo có 4 trang: thử một câu, phân tích cả tệp, xem dữ liệu 8 ứng dụng và kết quả mô hình.
+Mở `http://localhost:8501`. Demo có 5 trang: thử một câu, máy biết nghi ngờ, phân tích cả tệp, xem dữ liệu 8 ứng dụng và kết quả mô hình.
 
-Demo dùng **Logistic Regression**, vì mô hình này nhẹ và chạy được ngay trên CPU. ViSoBERT chưa được tích hợp vào demo.
+Khi nhập câu mới, demo dùng **Logistic Regression**, vì mô hình này nhẹ và chạy được ngay trên CPU. Trang "Máy biết nghi ngờ" dùng kết quả đã lưu của ViSoBERT trên tập Test; ViSoBERT chưa dự đoán trực tiếp câu mới.
 
 ## Chạy lại từ đầu
 
@@ -84,7 +103,7 @@ Không có GPU thì thay `dml` bằng `cpu`, nhưng sẽ chậm hơn nhiều. Ph
 python -m pytest tests/ -v
 ```
 
-18 ca kiểm thử bao gồm ẩn danh, xử lý văn bản, chạy thử demo và kiểm tra không có nội dung trùng giữa các tập.
+22 ca kiểm thử bao gồm ẩn danh, xử lý văn bản, chạy thử demo, chọn ngưỡng nghi ngờ và kiểm tra không có nội dung trùng giữa các tập.
 
 ## Cấu trúc thư mục
 
@@ -93,7 +112,7 @@ python -m pytest tests/ -v
 ├── du_an_hoc_may_nhom_12.ipynb   Notebook chính, đủ các bước kèm kết quả
 ├── data/                         Dữ liệu thô, đã ẩn danh, đã làm sạch và 3 tập Train/Val/Test
 │   └── cham_tay/                 Phiếu 200 câu để chấm tay (chưa chấm)
-├── src/                          Mã nguồn chính: ẩn danh, làm sạch, EDA, huấn luyện
+├── src/                          Mã nguồn chính: ẩn danh, làm sạch, EDA, huấn luyện, nhận biết câu không chắc
 ├── models/                       Mô hình truyền thống đã huấn luyện và bộ TF-IDF
 ├── reports/                      Nội dung báo cáo, bảng số liệu, hình vẽ
 │   └── transformers/             Kết quả ViSoBERT, PhoBERT, BamiBERT

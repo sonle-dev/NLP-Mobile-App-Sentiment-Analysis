@@ -1,0 +1,139 @@
+{
+  "cac_cach_do": [
+    {
+      "cach": "Câu càng ngắn càng nghi ngờ",
+      "nguong": 4.0,
+      "val_ty_le_may_tra_loi": 0.9047169811320754,
+      "val_so_cau_nguoi_doc": 202,
+      "val_ty_le_sai": 0.0516162669447341,
+      "val_f1": 0.9217485801934671,
+      "val_loi_bat_duoc": 13,
+      "val_tong_loi": 112,
+      "test_ty_le_may_tra_loi": 0.8915094339622641,
+      "test_so_cau_nguoi_doc": 230,
+      "test_ty_le_sai": 0.05238095238095238,
+      "test_f1": 0.9185578502162606,
+      "test_loi_bat_duoc": 16,
+      "test_tong_loi": 115
+    },
+    {
+      "cach": "Khoảng cách tới ranh giới",
+      "nguong": 5.37521284,
+      "val_ty_le_may_tra_loi": 0.9,
+      "val_so_cau_nguoi_doc": 212,
+      "val_ty_le_sai": 0.024633123689727462,
+      "val_f1": 0.9660120304889628,
+      "val_loi_bat_duoc": 65,
+      "val_tong_loi": 112,
+      "test_ty_le_may_tra_loi": 0.8900943396226415,
+      "test_so_cau_nguoi_doc": 233,
+      "test_ty_le_sai": 0.02384737678855326,
+      "test_f1": 0.9672956677303004,
+      "test_loi_bat_duoc": 70,
+      "test_tong_loi": 115
+    },
+    {
+      "cach": "Ba lần huấn luyện có đồng ý không",
+      "nguong": 4.520840256666667,
+      "val_ty_le_may_tra_loi": 0.9,
+      "val_so_cau_nguoi_doc": 212,
+      "val_ty_le_sai": 0.0220125786163522,
+      "val_f1": 0.9693232087978721,
+      "val_loi_bat_duoc": 70,
+      "val_tong_loi": 112,
+      "test_ty_le_may_tra_loi": 0.8924528301886793,
+      "test_so_cau_nguoi_doc": 228,
+      "test_ty_le_sai": 0.021141649048625793,
+      "test_f1": 0.9707533636723388,
+      "test_loi_bat_duoc": 75,
+      "test_tong_loi": 115
+    },
+    {
+      "cach": "Mô hình thứ hai có đồng ý không",
+      "nguong": 0.6603758152341799,
+      "val_ty_le_may_tra_loi": 0.9,
+      "val_so_cau_nguoi_doc": 212,
+      "val_ty_le_sai": 0.025157232704402517,
+      "val_f1": 0.9658276817270035,
+      "val_loi_bat_duoc": 64,
+      "val_tong_loi": 112,
+      "test_ty_le_may_tra_loi": 0.8995283018867924,
+      "test_so_cau_nguoi_doc": 213,
+      "test_ty_le_sai": 0.02831672784478238,
+      "test_f1": 0.9614366602255876,
+      "test_loi_bat_duoc": 61,
+      "test_tong_loi": 115
+    }
+  ],
+  "cac_muc": [
+    {
+      "muc": 0,
+      "nguong": 0.0,
+      "ty_le_may_tra_loi": 1.0,
+      "so_cau_nguoi_doc": 0,
+      "ty_le_sai": 0.054245283018867926,
+      "f1": 0.9289510901986018,
+      "loi_bat_duoc": 0,
+      "tong_loi": 115
+    },
+    {
+      "muc": 0.05,
+      "nguong": 3.293350995,
+      "ty_le_may_tra_loi": 0.95,
+      "so_cau_nguoi_doc": 106,
+      "ty_le_sai": 0.03723932472691162,
+      "f1": 0.9500821389233407,
+      "loi_bat_duoc": 40,
+      "tong_loi": 115
+    },
+    {
+      "muc": 0.1,
+      "nguong": 5.37521284,
+      "ty_le_may_tra_loi": 0.8900943396226415,
+      "so_cau_nguoi_doc": 233,
+      "ty_le_sai": 0.02384737678855326,
+      "f1": 0.9672956677303004,
+      "loi_bat_duoc": 70,
+      "tong_loi": 115
+    },
+    {
+      "muc": 0.15,
+      "nguong": 6.2329470449999995,
+      "ty_le_may_tra_loi": 0.8471698113207548,
+      "so_cau_nguoi_doc": 324,
+      "ty_le_sai": 0.01670378619153675,
+      "f1": 0.9766536155698026,
+      "loi_bat_duoc": 85,
+      "tong_loi": 115
+    },
+    {
+      "muc": 0.2,
+      "nguong": 6.76233382,
+      "ty_le_may_tra_loi": 0.8009433962264151,
+      "so_cau_nguoi_doc": 422,
+      "ty_le_sai": 0.01060070671378092,
+      "f1": 0.9850211714890613,
+      "loi_bat_duoc": 97,
+      "tong_loi": 115
+    }
+  ],
+  "nguong_visobert": 5.37521284,
+  "giam_ty_le_sai_KTC95": [
+    0.023063415954501416,
+    0.0379968164626293
+  ],
+  "logistic": {
+    "nguong": 0.8266356559605503,
+    "ty_le_may_tra_loi": 0.9033018867924528,
+    "ty_le_sai_truoc": 0.07216981132075471,
+    "ty_le_sai_sau": 0.0391644908616188,
+    "loi_bat_duoc": 78,
+    "tong_loi": 153
+  },
+  "sao_lech_chu": {
+    "tong": 144,
+    "5_sao_noi_che": 51,
+    "so_cau_5_sao": 507,
+    "nhan_da_sua_trong_so_do": 29
+  }
+}

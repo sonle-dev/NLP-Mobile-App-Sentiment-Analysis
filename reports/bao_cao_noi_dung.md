@@ -2,7 +2,7 @@
 
 Mỗi ngày, các ứng dụng di động phổ biến ở Việt Nam nhận thêm rất nhiều đánh giá trên Google Play và App Store. Những đánh giá này cho biết người dùng đang hài lòng hay gặp vấn đề gì, nhưng số lượng quá lớn khiến việc đọc thủ công không khả thi. Số sao chỉ cho biết mức độ hài lòng chung và đôi khi không khớp với nội dung người dùng viết.
 
-Trong bài tập này, Nhóm 12 xây dựng một chương trình tự động phân loại đánh giá tiếng Việt thành hai lớp Tiêu cực và Tích cực, kết hợp các thuật toán đã học trong môn Học máy với ba mô hình ngôn ngữ tiền huấn luyện cho tiếng Việt. Nhóm thực hiện đủ quy trình của một bài toán học máy: thu thập dữ liệu thật, làm sạch, khám phá dữ liệu, huấn luyện và so sánh bảy mô hình, đánh giá, phân tích lỗi và dự đoán trên dữ liệu mới.
+Trong bài tập này, Nhóm 12 xây dựng một chương trình tự động phân loại đánh giá tiếng Việt thành hai lớp Tiêu cực và Tích cực, kết hợp các thuật toán đã học trong môn Học máy với ba mô hình ngôn ngữ tiền huấn luyện cho tiếng Việt. Nhóm thực hiện đủ quy trình của một bài toán học máy: thu thập dữ liệu thật, làm sạch, khám phá dữ liệu, huấn luyện và so sánh bảy mô hình, đánh giá, phân tích lỗi và dự đoán trên dữ liệu mới. Nhóm còn bổ sung một bước: giúp mô hình nhận ra câu nào mình không chắc để chuyển cho người đọc.
 
 Báo cáo gồm bốn phần. Phần 1 nêu bài toán. Phần 2 trình bày bộ dữ liệu và các bước tiền xử lý. Phần 3 mô tả cách biểu diễn văn bản, các mô hình và quy trình huấn luyện. Phần 4 trình bày kết quả, phân tích lỗi và thảo luận những điểm còn hạn chế.
 
@@ -154,13 +154,13 @@ Các câu mơ hồ được giữ nguyên nhãn theo số sao. Việc sửa nhã
 
 Người dùng thường viết đánh giá khi rất không hài lòng hoặc rất hài lòng: riêng 1 sao và 5 sao đã chiếm 88,2% (Hình 2.1). Sau khi sửa nhãn, dữ liệu có 10.456 đánh giá Tiêu cực (74,0%) và 3.676 đánh giá Tích cực (26,0%). Mức lệch này được xử lý bằng trọng số lớp khi huấn luyện và bằng việc dùng Macro F1 khi đánh giá.
 
-![Hình 2.1. Phân bố số sao (đỏ: 1-3 sao, xanh: 4-5 sao)|so_sao|11]
+![Hình 2.1. Phân bố số sao (đỏ: 1-3 sao, xanh: 4-5 sao)|so_sao|9.5]
 
 ### 2.3.2. Phân bố theo ứng dụng
 
 Tỷ lệ quan điểm khác nhau rõ rệt giữa các ứng dụng (Hình 2.2). Agribank và Grab có khoảng 88% đánh giá Tiêu cực, trong khi ZaloPay có 84,1% đánh giá Tích cực.
 
-![Hình 2.2. Tỷ lệ quan điểm theo từng ứng dụng|ung_dung|11.5]
+![Hình 2.2. Tỷ lệ quan điểm theo từng ứng dụng|ung_dung|10.5]
 
 Hai điểm cần lưu ý:
 
@@ -171,15 +171,11 @@ Theo nền tảng, dữ liệu khá cân bằng: App Store có 7.410 đánh giá
 
 ### 2.3.3. Độ dài đánh giá
 
-Đánh giá Tiêu cực dài hơn hẳn: trung vị 19 từ so với 6 từ của đánh giá Tích cực (Hình 2.3). Người dùng khi phàn nàn thường kể lại sự việc, còn khi khen thường chỉ viết vài từ. Một nửa số đánh giá có không quá 15 từ và 95% không quá 68 từ. Đánh giá dài nhất có 467 từ; nhóm giữ lại các đánh giá dài vì đó là phản hồi thật, và việc chuẩn hóa độ dài vector ở bước TF-IDF đã hạn chế ảnh hưởng của chúng.
-
-![Hình 2.3. Phân bố độ dài đánh giá theo quan điểm|do_dai|11]
+Đánh giá Tiêu cực dài hơn hẳn: trung vị 19 từ so với 6 từ của đánh giá Tích cực. Người dùng khi phàn nàn thường kể lại sự việc, còn khi khen thường chỉ viết vài từ. Một nửa số đánh giá có không quá 15 từ và 95% không quá 68 từ. Đánh giá dài nhất có 467 từ; nhóm giữ lại các đánh giá dài vì đó là phản hồi thật, và việc chuẩn hóa độ dài vector ở bước TF-IDF đã hạn chế ảnh hưởng của chúng.
 
 ### 2.3.4. Khía cạnh được nhắc đến
 
-Gần một nửa số đánh giá thuộc nhóm trải nghiệm tổng thể, tức là không nhắc rõ một vấn đề cụ thể (Hình 2.4). Trong số còn lại, nhóm vận chuyển, đặt xe và nhóm giao dịch, thanh toán được nhắc nhiều nhất. Các khía cạnh cụ thể hầu hết gắn với phản hồi Tiêu cực, phù hợp với nhận xét ở mục 2.3.3: người dùng nêu chi tiết chủ yếu khi gặp vấn đề.
-
-![Hình 2.4. Phân bố 7 khía cạnh theo quan điểm|khia_canh|11.5]
+Nhóm trải nghiệm tổng thể chiếm 46,9% số đánh giá, tức là không nhắc rõ một vấn đề cụ thể. Trong số còn lại, nhóm vận chuyển, đặt xe (16,9%) và nhóm giao dịch, thanh toán (15,7%) được nhắc nhiều nhất. Ở sáu khía cạnh cụ thể, từ 86% đến 97% là phản hồi Tiêu cực, phù hợp với nhận xét ở mục 2.3.3: người dùng nêu chi tiết chủ yếu khi gặp vấn đề.
 
 ## 2.4. Chia tập dữ liệu
 
@@ -246,7 +242,7 @@ Logistic Regression ước lượng xác suất một đánh giá thuộc lớp 
 
 $$P(y=1\mid x)=\frac{1}{1+e^{-(w^{T}x+b)}}$$
 
-Trọng số w được học bằng cách cực tiểu hóa hàm mất mát entropy chéo kết hợp điều chuẩn L2. Tham số C điều khiển mức điều chuẩn: C càng nhỏ, điều chuẩn càng mạnh.
+Trọng số w được học bằng cách cực tiểu hóa hàm mất mát entropy chéo kết hợp điều chuẩn L2. Tham số C điều khiển mức điều chuẩn: C càng nhỏ, điều chuẩn càng mạnh. Để kiểm tra lại cách hiểu thuật toán, nhóm tự viết phần huấn luyện bằng NumPy theo phương pháp hạ dốc (`src/logistic_numpy.py`). Bản tự viết đạt Macro F1 90,58% trên Test, so với 90,64% của scikit-learn, và cho cùng kết quả ở 2.117 trên 2.120 câu.
 
 ### 3.2.3. Linear Support Vector Machine (LinearSVC)
 
@@ -303,9 +299,7 @@ Bảng 3.3. Không gian siêu tham số và giá trị tốt nhất
 | LinearSVC | C: 0,1; 0,5; 1; 2; 5. Cân bằng lớp: có, không | C = 1, không cân bằng | 90,30% |
 | Random Forest | Độ sâu tối đa: 30; không giới hạn (100 cây) | Không giới hạn | 87,66% |
 
-![Hình 3.1. Ảnh hưởng của tham số C và cân bằng lớp|tham_so_c|10]
-
-Hình 3.1 cho thấy LinearSVC ít nhạy với C trong khoảng 0,5 đến 2. Cân bằng lớp có tác dụng rõ nhất khi C nhỏ: với C = 0,1 và không cân bằng lớp, Logistic Regression chỉ đạt 71,8%.
+Kết quả trên lưới cho thấy LinearSVC ít nhạy với C trong khoảng 0,5 đến 2. Cân bằng lớp có tác dụng rõ nhất khi C nhỏ: với C = 0,1 và không cân bằng lớp, Logistic Regression chỉ đạt 71,8%.
 
 Với ba mô hình tiền huấn luyện, nhóm dùng các giá trị thông dụng thay vì tìm trên lưới vì mỗi lần huấn luyện khá lâu (Bảng 3.4). Số epoch được chọn bằng tập Validation. Với ViSoBERT, Macro F1 sau ba epoch là 92,62%, 93,11% và 93,11%, gần như không tăng ở epoch cuối.
 
@@ -505,13 +499,48 @@ Bảng 4.8. Dự đoán trên các câu tự viết
 
 Ba câu đầu có quan điểm rõ ràng và cả hai mô hình đều đúng. Ba câu sau được chọn để thử giới hạn; các ô in đậm là dự đoán không hợp lý. Cả hai mô hình đều chưa hiểu "không tệ" là lời khen, và ViSoBERT còn sai với xác suất rất cao. Vì vậy xác suất của mô hình không nên được hiểu là mức độ chắc chắn đúng.
 
-**Chương trình demo.** Nhóm xây dựng giao diện web bằng Streamlit (Hình 4.5), cho phép nhập một đánh giá để xem quan điểm, khía cạnh và các từ ảnh hưởng đến dự đoán; tải lên tệp CSV hoặc Excel để phân tích hàng loạt; và xem thống kê theo từng ứng dụng. Demo dùng Logistic Regression vì chạy nhanh, không cần GPU và giải thích được từng dự đoán.
+**Chương trình demo.** Nhóm xây dựng giao diện web bằng Streamlit (Hình 4.5), cho phép nhập một đánh giá để xem quan điểm, khía cạnh và các từ ảnh hưởng đến dự đoán; tải lên tệp CSV hoặc Excel để phân tích hàng loạt; và xem thống kê theo từng ứng dụng. Phần nhập câu dùng Logistic Regression vì chạy nhanh, không cần GPU và giải thích được từng dự đoán.
 
-![Hình 4.5. Giao diện demo khi phân tích một đánh giá|demo|10.5]
+![Hình 4.5. Giao diện demo khi phân tích một đánh giá|demo|9.5]
 
-## 4.7. Thảo luận
+## 4.7. Nhận biết khi nào mô hình không chắc chắn
 
-**Những điểm đạt được.** Nhóm đã xây dựng bộ dữ liệu thật gồm 14.132 đánh giá đã làm sạch, so sánh bảy mô hình theo cùng một cách chia tập, và đạt Macro F1 92,90% trên tập Test. Các bước làm sạch, huấn luyện đều có thể chạy lại với hạt giống ngẫu nhiên cố định và có kiểm thử tự động đi kèm.
+Các mô hình trên luôn trả lời, kể cả khi đang phân vân, và người dùng không biết 5,42% câu sai nằm ở đâu. Mục 4.3 cho thấy tỷ lệ lỗi cao hẳn ở những câu khó, nên nhóm áp dụng phân loại có quyền từ chối (selective classification) [14]: câu nào mô hình không chắc thì chuyển cho người đọc.
+
+Độ chắc chắn được đo bằng khoảng cách tới ranh giới, tức là chênh lệch tuyệt đối giữa hai điểm số ViSoBERT gán cho lớp Tích cực và Tiêu cực. Cách này không cần huấn luyện lại. Ngưỡng được chọn trên Validation sao cho 10% câu gần ranh giới nhất bị chuyển, rồi giữ nguyên khi áp dụng lên Test.
+
+Bảng 4.9. Kết quả trên tập Test khi chuyển câu khó cho người đọc
+
+| Mức chọn trên Validation | Số câu chuyển | Mô hình trả lời | Tỷ lệ sai của phần trả lời | Lỗi chặn được |
+|---|---|---|---|---|
+| 0% | 0 | 100% | 5,42% | 0/115 |
+| 5% | 106 | 95,0% | 3,72% | 40/115 |
+| **10%** | **233** | **89,0%** | **2,38%** | **70/115** |
+| 15% | 324 | 84,7% | 1,67% | 85/115 |
+| 20% | 422 | 80,1% | 1,06% | 97/115 |
+
+Nếu chuyển ngẫu nhiên, tỷ lệ sai trung bình vẫn là 5,42%. Ở mức 10%, khoảng tin cậy 95% của mức giảm là từ 2,31 đến 3,80 điểm phần trăm. Trong 233 câu bị chuyển, mô hình đoán sai 30%, và có tới 34 trên 65 câu 4 sao của tập Test. Ngưỡng tìm được ứng với xác suất khoảng 99,5%, cho thấy mô hình thường tự tin quá mức và không thể đặt ngưỡng theo cảm tính.
+
+Bảng 4.10. So sánh các cách đo độ chắc chắn, cùng chuyển khoảng 10% số câu
+
+| Cách đo | Tỷ lệ sai (Val) | Tỷ lệ sai (Test) |
+|---|---|---|
+| Độ dài câu | 5,16% | 5,24% |
+| So với Logistic Regression | 2,52% | 2,83% |
+| **Khoảng cách tới ranh giới** | **2,46%** | **2,38%** |
+| Trung bình ba lần huấn luyện | 2,20% | 2,11% |
+
+Trung bình ba lần huấn luyện tốt hơn một chút nhưng cần chạy ba mô hình, nên nhóm chọn cách đơn giản hơn. Mức 10% là sự cân bằng giữa công sức người đọc và tỷ lệ sai, có thể điều chỉnh trong demo (Hình 4.6).
+
+![Hình 4.6. Demo cho phép chọn mức chuyển câu khó cho người đọc|demo_nghi_ngo|9.5]
+
+Demo cũng cảnh báo khi số sao trái với nội dung. Trong 507 đánh giá 5 sao của tập Test, ViSoBERT xếp 51 câu là Tiêu cực. Đây là gợi ý để xem lại, vì có câu mô hình đoán nhầm.
+
+Cách làm này còn ba giới hạn. Tỷ lệ 2,38% chỉ tính trên phần mô hình trả lời. Vẫn có 45 câu mô hình rất chắc nhưng sai. Bước này được bổ sung sau khi nhóm đã xem kết quả Test, nên cần kiểm tra lại trên dữ liệu mới.
+
+## 4.8. Thảo luận
+
+**Những điểm đạt được.** Nhóm đã xây dựng bộ dữ liệu thật gồm 14.132 đánh giá đã làm sạch, so sánh bảy mô hình theo cùng một cách chia tập, và đạt Macro F1 92,90% trên tập Test. Khi chuyển 11,0% số câu khó cho người đọc, tỷ lệ sai của phần còn lại giảm từ 5,42% xuống 2,38%. Các bước làm sạch, huấn luyện đều có thể chạy lại với hạt giống ngẫu nhiên cố định và có kiểm thử tự động đi kèm.
 
 **Những hạn chế.**
 
@@ -519,15 +548,15 @@ Ba câu đầu có quan điểm rõ ràng và cả hai mô hình đều đúng. 
 - Mẫu thu thập không đại diện cho toàn bộ người dùng, và tỷ lệ quan điểm khác nhau nhiều giữa các ứng dụng khiến mô hình học cả tên ứng dụng.
 - Các mô hình tiền huấn luyện mới được thử với một bộ siêu tham số. ViSoBERT vẫn sai với một số câu phủ định mang nghĩa khen.
 - Dữ liệu không có thông tin giới tính, độ tuổi hay vùng miền, nên nhóm chưa kiểm tra được thiên lệch theo các thuộc tính này.
-- Demo hiện chạy trên máy cá nhân và chưa tích hợp ViSoBERT.
+- Demo chạy trên máy cá nhân; ViSoBERT mới hiển thị kết quả đã lưu, chưa dự đoán trực tiếp câu mới.
 
 # Kết luận
 
-Bài tập đã giải quyết bài toán phân tích quan điểm đánh giá ứng dụng di động tiếng Việt theo đầy đủ quy trình học máy. Trong bảy mô hình, nhóm chọn ViSoBERT, với Accuracy 94,58% và Macro F1 92,90% trên 2.120 đánh giá chưa dùng trong huấn luyện. Logistic Regression kết hợp TF-IDF đạt Macro F1 90,64%, thấp hơn nhưng nhẹ và dễ giải thích hơn, nên phù hợp cho demo. PhoBERT ngang ViSoBERT trên Validation khi tính trung bình ba lần huấn luyện, nhưng cần thời gian huấn luyện gấp hơn hai lần.
+Bài tập đã giải quyết bài toán phân tích quan điểm đánh giá ứng dụng di động tiếng Việt theo đầy đủ quy trình học máy. Trong bảy mô hình, nhóm chọn ViSoBERT, với Accuracy 94,58% và Macro F1 92,90% trên 2.120 đánh giá chưa dùng trong huấn luyện. Logistic Regression kết hợp TF-IDF đạt Macro F1 90,64%, thấp hơn nhưng nhẹ và dễ giải thích hơn, nên phù hợp cho demo. PhoBERT ngang ViSoBERT trên Validation khi tính trung bình ba lần huấn luyện, nhưng cần thời gian huấn luyện gấp hơn hai lần. Mô hình còn nhận ra được phần lớn câu mình dễ sai để nhờ người đọc, thay vì luôn đưa ra câu trả lời.
 
 Bài học quan trọng nhất là phải kiểm tra kỹ dữ liệu trước khi tin vào điểm số. Những lỗi nhỏ trong chuẩn hóa văn bản, quảng cáo trá hình và nội dung trùng giữa các tập đều có thể làm sai lệch kết quả mà điểm số không cho thấy ngay.
 
-Hướng phát triển tiếp theo là gán nhãn tay cho nhóm đánh giá 3 và 4 sao và tích hợp ViSoBERT vào demo.
+Hướng phát triển tiếp theo là gán nhãn tay cho nhóm đánh giá 3 và 4 sao và cho ViSoBERT dự đoán trực tiếp trong demo.
 
 # Tài liệu tham khảo
 
@@ -556,3 +585,5 @@ Hướng phát triển tiếp theo là gán nhãn tay cho nhóm đánh giá 3 v�
 [12] N. M. Tan, N. B. Hung, and S. V. Valerievich, "Fine-tuned PhoBERT for sentiment analysis of Vietnamese phone reviews," CTU Journal of Innovation and Sustainable Development, vol. 16, Special Issue on ISDS, pp. 52-57, 2024.
 
 [13] D. Q. Nguyen, T. Pham, C. Tran, and L. T. Nguyen, "BamiBERT: A New BERT-based Language Model for Vietnamese," arXiv:2607.02259, 2026.
+
+[14] Y. Geifman and R. El-Yaniv, "Selective Classification for Deep Neural Networks," in Advances in Neural Information Processing Systems, vol. 30, 2017.

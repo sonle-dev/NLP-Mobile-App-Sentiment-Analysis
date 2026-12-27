@@ -1,0 +1,29 @@
+{
+  "qua_trinh_hoc": [
+    {
+      "buoc": 0,
+      "mat_mat": 34283.06
+    },
+    {
+      "buoc": 10,
+      "mat_mat": 21003.15
+    },
+    {
+      "buoc": 100,
+      "mat_mat": 11451.33
+    },
+    {
+      "buoc": 1000,
+      "mat_mat": 8541.41
+    },
+    {
+      "buoc": 3000,
+      "mat_mat": 8515.31
+    }
+  ],
+  "f1_tu_viet": 0.9058105062483339,
+  "f1_scikit_learn": 0.9063673168936327,
+  "so_cau_giong_nhau": 2117,
+  "so_cau": 2120,
+  "tuong_quan_trong_so": 0.9998733697601639
+}

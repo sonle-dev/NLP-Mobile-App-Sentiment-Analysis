@@ -16,6 +16,7 @@ import streamlit as st
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
+import nghi_ngo  # noqa: E402
 from clean_reviews import normalize_content, preprocess_text  # noqa: E402
 
 NEG, POS, UNK = 'Tiêu cực', 'Tích cực', 'Không đủ thông tin'
@@ -59,6 +60,17 @@ def load_results():
     with open(os.path.join(ROOT, 'reports', 'metrics.json'), encoding='utf-8') as f:
         metrics = json.load(f)
     return metrics, pd.read_csv(os.path.join(ROOT, 'reports', 'model_benchmark_results.csv'))
+
+
+@st.cache_data
+def load_doubt():
+    with open(os.path.join(ROOT, 'reports', 'nghi_ngo.json'), encoding='utf-8') as f:
+        info = json.load(f)
+    df = nghi_ngo.load('test')
+    df['Độ chắc'] = df['m'].abs()
+    df['Máy đoán'] = np.where(df['m'] > 0, POS, NEG)
+    df['Nhãn'] = df['label'].map({0: NEG, 1: POS})
+    return info, df
 
 
 @st.cache_data(show_spinner='Đang phân tích…')
@@ -121,8 +133,11 @@ def tab_single():
     a, b = st.columns(2)
     a.metric('Quan điểm', r['Quan điểm'])
     b.metric('Vấn đề được nhắc đến', r['Khía cạnh'])
-    if abs(r['Điểm']) < 0.5:
-        st.warning('Câu này nằm gần ranh giới giữa khen và chê, kết quả kém chắc chắn.')
+    if abs(r['Điểm']) < load_doubt()[0]['logistic']['nguong']:
+        st.warning('**Cần người đọc.** Câu này nằm gần ranh giới giữa khen và chê nên máy không chắc.')
+    star = st.radio('Người dùng chấm mấy sao? (không bắt buộc)', ['Không nhập', 1, 2, 3, 4, 5], horizontal=True)
+    if star != 'Không nhập' and (star >= 4) != (r['Quan điểm'] == POS):
+        st.error(f'**Sao và chữ không khớp.** Người dùng chấm {star} sao nhưng máy đọc nội dung thấy {r["Quan điểm"].lower()}. Nên xem lại.')
     st.subheader('Vì sao mô hình kết luận như vậy?')
     words = word_weights(r['Sau chuẩn hóa'])
     st.altair_chart(alt.Chart(words).mark_bar().encode(
@@ -180,6 +195,38 @@ def tab_data():
                  hide_index=True, width='stretch')
 
 
+def tab_doubt():
+    info, df = load_doubt()
+    st.write(f'ViSoBERT trên {vn(len(df))} đánh giá của tập Test, là những câu mô hình chưa từng học. '
+             'Câu nào máy không chắc thì chuyển cho người đọc.')
+    levels = {f"{round(x['muc'] * 100)}%": x for x in info['cac_muc']}
+    pick = st.select_slider('Chuyển khoảng bao nhiêu phần trăm câu khó nhất cho người đọc?', list(levels), value='10%')
+    now, base = levels[pick], levels['0%']
+    keep = df['Độ chắc'] >= now['nguong']
+    a, b, c, d = st.columns(4)
+    a.metric('Máy tự trả lời', f"{vn(keep.mean() * 100, 1)}%")
+    b.metric('Người đọc', f'{vn((~keep).sum())} câu')
+    c.metric('Tỷ lệ máy trả lời sai', f"{vn(df['sai'][keep].mean() * 100, 2)}%",
+             None if pick == '0%' else f"{vn((now['ty_le_sai'] - base['ty_le_sai']) * 100, 2)} điểm %", delta_color='inverse')
+    d.metric('Số lỗi chặn được', f"{(df['sai'] & ~keep).sum()}/{df['sai'].sum()}")
+    lech = (df['rating'] >= 4) != (df['m'] > 0)
+    groups = {'Bốc ngẫu nhiên 10 câu': pd.Series(True, index=df.index), 'Máy nhờ người đọc': ~keep,
+              'Máy trả lời nhưng vẫn sai': keep & df['sai'], 'Sao và chữ trái nhau': lech}
+    name = st.radio('Xem các câu', list(groups), horizontal=True)
+    rows = df[groups[name]].assign(**{'Kết quả': np.where(~keep, 'Nhờ người đọc', np.where(df['sai'], 'Sai', 'Đúng'))[groups[name]]})
+    if name.startswith('Bốc'):
+        if st.button('Bốc 10 câu khác'):
+            st.session_state.seed = st.session_state.get('seed', 0) + 1
+        rows = rows.sample(10, random_state=st.session_state.get('seed', 0))
+    else:
+        rows = rows.sort_values('Độ chắc', ascending=name == 'Máy nhờ người đọc')
+        st.caption(f'{vn(len(rows))} câu')
+    st.dataframe(rows[['content', 'rating', 'Nhãn', 'Máy đoán', 'Độ chắc', 'Kết quả']].rename(columns={'content': 'Nội dung', 'rating': 'Số sao'}),
+                 hide_index=True, width='stretch', column_config={'Độ chắc': st.column_config.NumberColumn(format='%.1f')})
+    st.caption('Ngưỡng được chọn trên tập Validation. Tỷ lệ sai chỉ tính trên những câu máy tự trả lời. '
+               'Độ chắc cao không có nghĩa là luôn đúng: vẫn có câu máy rất chắc mà sai.')
+
+
 def tab_model():
     m, bench = load_results()
     a, b, c = st.columns(3)
@@ -202,8 +249,8 @@ def main():
     st.set_page_config(page_title='Phân tích đánh giá ứng dụng', page_icon='💬', layout='wide')
     st.title('Phân tích quan điểm đánh giá ứng dụng di động')
     st.caption('Nhóm 12 · Môn Học máy · Trường Đại học Công nghệ Thông tin và Truyền thông')
-    tabs = st.tabs(['Thử một câu', 'Phân tích cả tệp', 'Dữ liệu 8 ứng dụng', 'Kết quả mô hình'])
-    for tab, show in zip(tabs, (tab_single, tab_file, tab_data, tab_model)):
+    tabs = st.tabs(['Thử một câu', 'Máy biết nghi ngờ', 'Phân tích cả tệp', 'Dữ liệu 8 ứng dụng', 'Kết quả mô hình'])
+    for tab, show in zip(tabs, (tab_single, tab_doubt, tab_file, tab_data, tab_model)):
         with tab:
             show()
 

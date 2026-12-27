@@ -276,7 +276,7 @@ def body(doc, md):
         elif b.startswith('|'):
             make_table(doc, [[c.strip() for c in l.strip()[1:-1].split('|')]
                              for l in b.split('\n') if not re.match(r'^\|[-|]+\|$', l.strip())])
-        elif re.match(r'Bảng \d\.\d\. ', b):
+        elif re.match(r'Bảng \d\.\d+\. ', b):
             doc.add_paragraph(b, style='TenBang')
         elif re.match(r'(- |\d\. )', b):
             for l in b.split('\n'):

@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Danh gia bang nguoi: tao phieu cham 200 cau va tinh do dong thuan.
 
-Tao phieu:  python -X utf8 scripts/human_eval.py tao
-Tinh diem:  python -X utf8 scripts/human_eval.py cham
+Tao phieu:  python -X utf8 scripts/cham_tay.py tao
+Tinh diem:  python -X utf8 scripts/cham_tay.py cham
 """
 import json
 import os
@@ -123,11 +123,11 @@ def score():
                 sys.exit(f"Phieu {k}, cot {c}: con {len(bad)} cau trong hoac sai gia tri, STT {bad['STT'].head(10).tolist()}")
 
     load = lambda n: joblib.load(os.path.join(ROOT, 'models', n + '.joblib'))
-    x = load('tfidf_vectorizer').transform(d['cleaned_content'])
+    x = load('doi_chu_thanh_so').transform(d['cleaned_content'])
     name = {0: 'Chê', 1: 'Khen'}
-    d['mo_hinh'] = [name[i] for i in load('best_sentiment_model').predict(x)]
+    d['mo_hinh'] = [name[i] for i in load('mo_hinh_khen_che').predict(x)]
     d['nhan'] = d['label'].map(name)
-    d['mo_hinh_kc'] = pd.Series(load('best_aspect_model').predict(x)).map({c: a for a, c, *_ in ASPECTS})
+    d['mo_hinh_kc'] = pd.Series(load('mo_hinh_van_de').predict(x)).map({c: a for a, c, *_ in ASPECTS})
     d['luat_kc'] = d['aspect_category'].map({c: a for a, c, *_ in ASPECTS})
 
     def agree(a, b):

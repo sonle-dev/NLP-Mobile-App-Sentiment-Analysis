@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Module: anonymize_pii.py
+Module: an_danh.py
 Muc dich: Loai bo hoan toan thong tin dinh danh ca nhan (PII) va che giau du lieu nhay cam
 Thuoc quy trinh: Buoc 2 (An danh PII) - Du an Phan tich quan diem ung dung di dong (Nhom 12)
 Thuc hien: Luu Thi Khanh Ly (luuthily34-lab)
@@ -59,8 +59,8 @@ def anonymize_dataset(input_file: str, output_file: str):
 
 if __name__ == "__main__":
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    raw_path = os.path.join(base_dir, "data", "app_reviews_raw.csv")
-    anon_path = os.path.join(base_dir, "data", "app_reviews_anonymized.csv")
+    raw_path = os.path.join(base_dir, "data", "du_lieu_tho.csv")
+    anon_path = os.path.join(base_dir, "data", "du_lieu_an_danh.csv")
     anonymize_dataset(raw_path, anon_path)
-    # app_reviews.csv la ban sao cua tap da an danh (notebook cu doc file nay)
-    anonymize_dataset(raw_path, os.path.join(base_dir, "data", "app_reviews.csv"))
+    # du_lieu_bai_kiem_tra_1.csv la ban sao cua tap da an danh (notebook cu doc file nay)
+    anonymize_dataset(raw_path, os.path.join(base_dir, "data", "du_lieu_bai_kiem_tra_1.csv"))

@@ -2,7 +2,7 @@
 """Logistic Regression tu viet bang NumPy, doi chieu voi scikit-learn.
 
 Ham mat mat: 1/2 * ||w||^2 + C * tong( trong_so_lop * entropy_cheo )
-Chay: python src/logistic_numpy.py
+Chay: python src/logistic_tu_viet.py
 """
 import json
 import os
@@ -45,8 +45,8 @@ def fit(X, y, C=5.0, steps=3000, log=None):
 
 
 def main():
-    vec = joblib.load(os.path.join(ROOT, 'models', 'tfidf_vectorizer.joblib'))
-    lib = joblib.load(os.path.join(ROOT, 'models', 'best_sentiment_model.joblib'))
+    vec = joblib.load(os.path.join(ROOT, 'models', 'doi_chu_thanh_so.joblib'))
+    lib = joblib.load(os.path.join(ROOT, 'models', 'mo_hinh_khen_che.joblib'))
     tr, te = (pd.read_csv(os.path.join(ROOT, 'data', f'{n}.csv')) for n in ('train', 'test'))
     X, Xt = vec.transform(tr['cleaned_content']), vec.transform(te['cleaned_content'])
     log = []
@@ -57,7 +57,7 @@ def main():
            'f1_scikit_learn': f1_score(te['label'], ref, average='macro'),
            'so_cau_giong_nhau': int((mine == ref).sum()), 'so_cau': len(te),
            'tuong_quan_trong_so': float(np.corrcoef(w, lib.coef_[0])[0, 1])}
-    with open(os.path.join(ROOT, 'reports', 'logistic_numpy.json'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'reports', 'logistic_tu_viet.json'), 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 

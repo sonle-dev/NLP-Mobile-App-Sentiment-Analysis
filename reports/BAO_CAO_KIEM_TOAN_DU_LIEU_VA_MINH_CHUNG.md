@@ -1,6 +1,6 @@
 # BÁO CÁO KIỂM TOÁN VÀ ĐỐI SOÁT HỆ THỐNG 7 KHÍA CẠNH TOÀN DIỆN (7-ASPECT TAXONOMY)
 **Dự án:** Phân tích quan điểm phản hồi của người dùng về ứng dụng di động (NLP-01)  
-**Nhóm thực hiện:** Nhóm 12 | **Giảng viên hướng dẫn:** ThS. Hà Thị Thanh  
+**Nhóm thực hiện:** Nhóm 12 | **Giảng viên hướng dẫn:** Hà Thị Thanh  
 **Ngày cập nhật:** 26/11/2026  
 **Trạng thái kiểm định:** ĐÃ HOÀN TẤT & ĐỒNG BỘ 100% TRÊN TOÀN BỘ 14.910 BẢN GHI
 
@@ -48,6 +48,6 @@ Hệ thống đã nâng cấp toàn diện từ 5 khía cạnh lên **7 Khía c�
 ---
 
 ## 3. TỆP TIN XUẤT BẢN TRÊN HỆ THỐNG
-* Dữ liệu sạch toàn phần: `data/app_reviews_cleaned.csv` và `data/app_reviews_cleaned.xlsx`.
+* Dữ liệu sạch toàn phần: `data/du_lieu_sach.csv` và `data/du_lieu_sach.xlsx`.
 * Tập phân tầng Train/Val/Test: `data/train.csv`, `data/val.csv`, `data/test.csv`, `data/test.xlsx`.
 * Tệp Excel cập nhật đối so sánh tức thì: `Nhom_12/test_updated_7aspects.xlsx`.

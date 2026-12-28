@@ -1,7 +1,7 @@
 # Phân tích quan điểm phản hồi của người dùng về ứng dụng di động
 
 Bài tập lớn học phần **Học máy**, Khoa Công nghệ Thông tin, Trường Đại học Công nghệ Thông tin và Truyền thông (ICTU).
-Giảng viên hướng dẫn: **ThS. Hà Thị Thanh**. Thực hiện: **Nhóm 12**.
+Giảng viên hướng dẫn: **Hà Thị Thanh**. Thực hiện: **Nhóm 12**.
 
 Chương trình đọc một đánh giá ứng dụng bằng tiếng Việt và cho biết người viết **Tích cực** hay **Tiêu cực**. Phần mở rộng gợi ý đánh giá đó nói về khía cạnh nào, ví dụ thanh toán, giao hàng hay lỗi kỹ thuật.
 
@@ -42,14 +42,14 @@ Mô hình chuyển những câu khó nhất cho người đọc thay vì đoán 
 Nhóm cũng tự viết Logistic Regression bằng NumPy để kiểm tra cách thuật toán học: kết quả giống scikit-learn ở 2.117/2.120 câu Test.
 
 ```bash
-python src/nghi_ngo.py         # Tính lại bảng trên
-python src/logistic_numpy.py   # Logistic Regression tự viết
+python src/nghi_ngo.py                  # Tính lại bảng trên
+python src/logistic_tu_viet.py          # Logistic Regression tự viết
 ```
 
 ## Dữ liệu
 
 - **8 ứng dụng:** Shopee, ShopeeFood, Grab, MB Bank, Agribank, MoMo, ZaloPay, TikTok.
-- **Nhãn:** 1 đến 3 sao là Tiêu cực, 4 đến 5 sao là Tích cực. Một số nhãn trái rõ ràng với nội dung đã được sửa, có dùng công cụ AI hỗ trợ rà soát. Danh sách nằm trong `data/label_overrides.csv`.
+- **Nhãn:** 1 đến 3 sao là Tiêu cực, 4 đến 5 sao là Tích cực. Một số nhãn trái rõ ràng với nội dung đã được sửa, có dùng công cụ AI hỗ trợ rà soát. Danh sách nằm trong `data/nhan_da_sua.csv`.
 - **Phân bố:** 74,0% Tiêu cực, 26,0% Tích cực. Vì hai lớp lệch nhau nên bài dùng Macro F1 làm độ đo chính.
 - **Chia tập (70/15/15):** Train 9.892, Validation 2.120, Test 2.120.
 - **Làm sạch:** ẩn danh thông tin cá nhân, bỏ quảng cáo, bỏ nội dung trùng và gần trùng trước khi chia tập.
@@ -81,10 +81,10 @@ Khi nhập câu mới, demo dùng **Logistic Regression**, vì mô hình này nh
 Dữ liệu và mô hình đã có sẵn, nên chỉ cần chạy phần này khi muốn tạo lại kết quả. Các lệnh sẽ ghi đè kết quả cũ.
 
 ```bash
-python src/anonymize_pii.py     # 1. Ẩn danh dữ liệu thô
-python src/clean_reviews.py     # 2. Làm sạch, gán nhãn, chia tập
-python src/visualize_eda.py     # 3. Vẽ biểu đồ khám phá dữ liệu
-python src/train_models.py      # 4. Huấn luyện 4 mô hình truyền thống
+python src/an_danh.py                   # 1. Ẩn danh dữ liệu thô
+python src/lam_sach.py                  # 2. Làm sạch, gán nhãn, chia tập
+python src/ve_bieu_do_du_lieu.py        # 3. Vẽ biểu đồ khám phá dữ liệu
+python src/huan_luyen_4_mo_hinh.py      # 4. Huấn luyện 4 mô hình truyền thống
 ```
 
 Có thể xem toàn bộ quy trình kèm kết quả trong [notebook của dự án](du_an_hoc_may_nhom_12.ipynb).
@@ -92,7 +92,7 @@ Có thể xem toàn bộ quy trình kèm kết quả trong [notebook của dự 
 **Mô hình tiền huấn luyện** (`visobert`, `phobert`, `bamibert`) cần thêm `torch` và `transformers`. Nhóm chạy trên GPU AMD bằng `torch-directml`, trong một môi trường Python 3.12 riêng:
 
 ```bash
-python src/train_transformers.py visobert --device dml
+python src/huan_luyen_3_mo_hinh_ngon_ngu.py visobert --device dml
 ```
 
 Không có GPU thì thay `dml` bằng `cpu`, nhưng sẽ chậm hơn nhiều. PhoBERT cần được tải trước vào `.venv_dml/phobert`. Trọng số đã huấn luyện không có trong kho mã vì quá nặng; kết quả từng lần chạy nằm trong `reports/transformers/`.

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Tao bao cao Word tu mau bia cua giang vien va reports/bao_cao_noi_dung.md.
 
-Chay: python scripts/report_figures.py, roi python scripts/build_report.py
+Chay: python scripts/ve_hinh_bao_cao.py, roi python scripts/tao_bao_cao.py
 Muc luc la truong cua Word: mo tep, Ctrl+A roi F9 de cap nhat.
 """
 import copy
@@ -72,6 +72,7 @@ def fill_covers(doc):
             for j in pr.findall(qn('w:jc')) + pr.findall(qn('w:ind')):
                 pr.remove(j)
             pr.jc_val = AL.CENTER
+            set_text(p, 'BÁO CÁO KẾT THÚC HỌC PHẦN')
         if 'TÊN SINH VIÊN' in s:
             last = p
             for j, m in enumerate(MEMBERS):
@@ -101,7 +102,7 @@ def fill_covers(doc):
     set_text(find('Thái Nguyên, năm')._p, 'Thái Nguyên, năm 2026')
     old = [find('Sinh viên thực hiện'), find('Lớp'), find('Giảng viên hướng dẫn')]
     rows = [('Sinh viên thực hiện:', MEMBERS[0][1].upper())] + [('', m[1].upper()) for m in MEMBERS[1:]] + \
-           [('Nhóm:', '12'), ('Lớp:', 'CNTT K22B, K22C – Hệ chính quy'), ('Giảng viên hướng dẫn:', 'ThS. HÀ THỊ THANH')]
+           [('Nhóm:', '12'), ('Lớp:', 'CNTT K22B'), ('Giảng viên hướng dẫn:', 'HÀ THỊ THANH')]
     for left, right in rows:
         q = old[0].insert_paragraph_before(style='Normal')
         q._p.remove(q._p.pPr)
@@ -124,6 +125,12 @@ def fill_covers(doc):
     for group in (ps[a:s], ps[s:b]):
         for p in [x for x in group if not x.text.strip()][-3:]:
             p._p.getparent().remove(p._p)
+    # Ten loai bao cao tren bia trong, tach hai dong
+    kind = find('BÁO CÁO BÀI TẬP NHÓM')._p
+    second = copy.deepcopy(kind)
+    set_text(kind, 'BÁO CÁO KẾT THÚC HỌC PHẦN')
+    set_text(second, 'HỌC MÁY')
+    kind.addnext(second)
 
 
 def setup_styles(doc):
@@ -304,7 +311,7 @@ def main():
     p = doc.add_paragraph('BẢNG PHÂN CÔNG NHIỆM VỤ', style='TenBang')
     p.paragraph_format.page_break_before = True
     t = make_table(doc, [['STT', 'Mã sinh viên', 'Họ và tên', 'Nhiệm vụ', 'Mức độ hoàn thành (%)', 'Ký xác nhận']] +
-                   [[str(k), *m, '', ''] for k, m in enumerate(MEMBERS, 1)], weights=[1.2, 3.2, 3.2, 3.9, 2, 2])
+                   [[str(k), *m, '100', m[1]] for k, m in enumerate(MEMBERS, 1)], weights=[1.2, 3.2, 3.2, 3.9, 2, 2])
     for row in t.rows[1:]:
         row.height = Cm(1.4)
 

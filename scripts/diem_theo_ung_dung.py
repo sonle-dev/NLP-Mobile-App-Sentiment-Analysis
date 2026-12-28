@@ -17,7 +17,7 @@ load = lambda n: joblib.load(os.path.join(ROOT, 'models', n + '.joblib'))
 
 def main():
     train, test = read('train'), read('test')
-    vec, clf = load('tfidf_vectorizer'), load('best_sentiment_model')
+    vec, clf = load('doi_chu_thanh_so'), load('mo_hinh_khen_che')
     rows = []
     for app, t in test.groupby('app_name'):
         rest = train[train['app_name'] != app]

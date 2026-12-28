@@ -30,10 +30,10 @@ def save(fig, name):
 def main():
     os.makedirs(OUT, exist_ok=True)
     read = lambda n: pd.read_csv(os.path.join(ROOT, 'data', n + '.csv'))
-    df, test = read('app_reviews_cleaned'), read('test')
-    metrics = json.load(open(os.path.join(ROOT, 'reports', 'metrics.json'), encoding='utf-8'))
-    cv = pd.read_csv(os.path.join(ROOT, 'reports', 'gridsearch_cv_results.csv'))
-    bench = pd.read_csv(os.path.join(ROOT, 'reports', 'model_benchmark_results.csv'))
+    df, test = read('du_lieu_sach'), read('test')
+    metrics = json.load(open(os.path.join(ROOT, 'reports', 'ket_qua_chung.json'), encoding='utf-8'))
+    cv = pd.read_csv(os.path.join(ROOT, 'reports', 'thu_tham_so.csv'))
+    bench = pd.read_csv(os.path.join(ROOT, 'reports', 'diem_4_mo_hinh.csv'))
 
     with open(os.path.join(ROOT, 'reports', 'transformers', 'visobert.json'), encoding='utf-8') as f:
         viso = json.load(f)
@@ -84,6 +84,28 @@ def main():
         ax.text(100 - m / 2, i, vn(m, 1), color='white', ha='center', va='center')
     ax.set_xlabel('Tỷ lệ (%)'); ax.legend(ncol=2, loc='lower center', bbox_to_anchor=(.5, 1), frameon=False)
     save(fig, 'ung_dung')
+
+    # Moi ung dung bi che ve van de gi (chi tinh cau che co nhac van de cu the)
+    names = {'Van_chuyen_Va_Dat_xe': 'Vận chuyển,\nđặt xe', 'Giao_dich_Thanh_toan': 'Giao dịch,\nthanh toán',
+             'Bao_mat_Va_Xac_thuc': 'Bảo mật,\nxác thực', 'Hieu_nang_Va_Loi_Ky_thuat': 'Lỗi\nkỹ thuật',
+             'Dich_vu_Va_CSKH': 'Dịch vụ,\nCSKH', 'Quang_cao_Va_Thong_bao': 'Quảng cáo,\nthông báo'}
+    d = df[(df['label'] == 0) & df['aspect_category'].isin(names)]
+    t = pd.crosstab(d['app_name'], d['aspect_category'], normalize='index')[list(names)] * 100
+    t = t.loc[['ShopeeFood', 'Grab', 'Shopee', 'ZaloPay', 'Agribank', 'MoMo', 'MB Bank', 'TikTok']]
+    size = d['app_name'].value_counts()
+    fig, ax = plt.subplots(figsize=(8.4, 4.1))
+    ax.imshow(t, cmap='Reds', vmin=0, vmax=90, aspect='auto')
+    for i in range(t.shape[0]):
+        for j in range(t.shape[1]):
+            v = t.iat[i, j]
+            ax.text(j, i, vn(v, 1), ha='center', va='center', color='white' if v > 50 else '#222222',
+                    fontweight='bold' if v == t.iloc[i].max() else 'normal')
+    ax.set_xticks(range(len(names)), names.values(), fontsize=10)
+    ax.set_yticks(range(len(t)), [f'{k} (n = {vn(size[k])})' for k in t.index])
+    ax.xaxis.tick_top(); ax.tick_params(length=0)
+    for side in ax.spines.values():
+        side.set_visible(False)
+    save(fig, 'van_de')
 
     # Do dai
     fig, ax = plt.subplots(figsize=(7.5, 3.4))
@@ -153,8 +175,8 @@ def main():
     save(fig, 'nham_lan')
 
     # Trong so tu
-    vec = joblib.load(os.path.join(ROOT, 'models', 'tfidf_vectorizer.joblib'))
-    clf = joblib.load(os.path.join(ROOT, 'models', 'best_sentiment_model.joblib'))
+    vec = joblib.load(os.path.join(ROOT, 'models', 'doi_chu_thanh_so.joblib'))
+    clf = joblib.load(os.path.join(ROOT, 'models', 'mo_hinh_khen_che.joblib'))
     words, coef = vec.get_feature_names_out(), clf.coef_[0]
     o = np.argsort(coef)
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 4))

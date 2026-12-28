@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "app_reviews_cleaned.csv")
+DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "data", "du_lieu_sach.csv")
 
 def test_dataset_exists():
     assert os.path.exists(DATA_PATH), f"Tập dữ liệu đã làm sạch không tồn tại tại {DATA_PATH}"
@@ -43,14 +43,14 @@ def test_no_text_shared_between_splits():
     assert not (texts[0] & texts[1] or texts[0] & texts[2] or texts[1] & texts[2])
 
 def test_no_phone_numbers_left():
-    from anonymize_pii import PHONE_PATTERN
+    from an_danh import PHONE_PATTERN
     df = pd.read_csv(DATA_PATH)
     assert not df["content"].str.contains(PHONE_PATTERN).any()
 
 
 def test_no_near_duplicates_across_splits():
     """Cau chi khac dau / khoang trang va cung nhan khong duoc nam o hai tap."""
-    from clean_reviews import near_duplicate_key
+    from lam_sach import near_duplicate_key
     seen = {}
     for name in ('train', 'val', 'test'):
         part = pd.read_csv(os.path.join(os.path.dirname(DATA_PATH), f'{name}.csv'))

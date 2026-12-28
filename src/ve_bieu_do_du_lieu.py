@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Module: visualize_eda.py
+Module: ve_bieu_do_du_lieu.py
 Muc dich: Phan tich kham pha du lieu (EDA) va xuat cac bieu do truc quan hoa du lieu sach
 Thuoc quy trinh: Buoc 4 (Ve bieu do EDA phan tich du lieu) - Du an Phan tich quan diem ung dung di dong (Nhom 12)
 Thuc hien: Luu Thi Khanh Ly (luuthily34-lab)
@@ -191,6 +191,6 @@ def generate_eda_visualizations(data_path: str, output_dir: str):
 
 if __name__ == "__main__":
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    data_file = os.path.join(base_dir, "data", "app_reviews_cleaned.csv")
+    data_file = os.path.join(base_dir, "data", "du_lieu_sach.csv")
     out_dir = os.path.join(base_dir, "reports", "figures")
     generate_eda_visualizations(data_file, out_dir)

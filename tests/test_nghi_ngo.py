@@ -10,7 +10,7 @@ from sklearn.linear_model import LogisticRegression
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import nghi_ngo  # noqa: E402
-from logistic_numpy import fit  # noqa: E402
+from logistic_tu_viet import fit  # noqa: E402
 
 
 def test_numpy_logistic_matches_library():

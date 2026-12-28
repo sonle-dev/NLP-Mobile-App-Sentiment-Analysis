@@ -6,7 +6,7 @@ Trong bài tập này, Nhóm 12 xây dựng một chương trình tự động p
 
 Báo cáo gồm bốn phần. Phần 1 nêu bài toán. Phần 2 trình bày bộ dữ liệu và các bước tiền xử lý. Phần 3 mô tả cách biểu diễn văn bản, các mô hình và quy trình huấn luyện. Phần 4 trình bày kết quả, phân tích lỗi và thảo luận những điểm còn hạn chế.
 
-Nhóm xin cảm ơn ThS. Hà Thị Thanh đã hướng dẫn nhóm trong quá trình thực hiện.
+Nhóm xin cảm ơn cô Hà Thị Thanh đã hướng dẫn nhóm trong quá trình thực hiện.
 
 # 1. Nêu bài toán
 
@@ -146,7 +146,7 @@ Bảng 2.4. Ví dụ các nhãn được sửa
 | 1 | shoppe hỗ trợ khách hàng rất tốt | Tích cực |
 | 2 | cũng khá là tốt | Tích cực |
 
-Các câu mơ hồ được giữ nguyên nhãn theo số sao. Việc sửa nhãn áp dụng cho cả tập Test, nên mục 4.1 báo cáo thêm kết quả khi chấm theo số sao gốc. Toàn bộ nhãn đã sửa được lưu trong tệp `data/label_overrides.csv` để có thể kiểm tra lại.
+Các câu mơ hồ được giữ nguyên nhãn theo số sao. Việc sửa nhãn áp dụng cho cả tập Test, nên mục 4.1 báo cáo thêm kết quả khi chấm theo số sao gốc. Toàn bộ nhãn đã sửa được lưu trong tệp `data/nhan_da_sua.csv` để có thể kiểm tra lại.
 
 ## 2.3. Khám phá dữ liệu
 
@@ -176,6 +176,14 @@ Theo nền tảng, dữ liệu khá cân bằng: App Store có 7.410 đánh giá
 ### 2.3.4. Khía cạnh được nhắc đến
 
 Nhóm trải nghiệm tổng thể chiếm 46,9% số đánh giá, tức là không nhắc rõ một vấn đề cụ thể. Trong số còn lại, nhóm vận chuyển, đặt xe (16,9%) và nhóm giao dịch, thanh toán (15,7%) được nhắc nhiều nhất. Ở sáu khía cạnh cụ thể, từ 86% đến 97% là phản hồi Tiêu cực, phù hợp với nhận xét ở mục 2.3.3: người dùng nêu chi tiết chủ yếu khi gặp vấn đề.
+
+Hình 2.3 cho biết mỗi ứng dụng bị chê về vấn đề gì, tính trên 6.700 đánh giá Tiêu cực có nhắc đến một khía cạnh cụ thể.
+
+![Hình 2.3. Tỷ lệ (%) các vấn đề bị chê ở từng ứng dụng|van_de|12]
+
+Vấn đề bị chê nhiều nhất phù hợp với dịch vụ của từng ứng dụng. ShopeeFood (76,8%) và Grab (76,2%) bị chê chủ yếu về vận chuyển, đặt xe. Bốn ứng dụng ngân hàng và ví điện tử bị chê nhiều nhất về giao dịch, thanh toán, từ 42,7% ở MB Bank đến 70,1% ở ZaloPay. TikTok bị chê nhiều nhất về lỗi kỹ thuật (54,7%). Riêng Shopee có phản hồi trải đều hơn: vận chuyển dẫn đầu nhưng chỉ chiếm 38,3%. Nhờ vậy, đơn vị phát triển biết nên ưu tiên xử lý vấn đề nào trước.
+
+Các tỷ lệ này chỉ nên xem là xu hướng, vì khía cạnh được xác định bằng từ khóa và chưa có người kiểm chứng (mục 4.5). ZaloPay chỉ có 107 đánh giá trong nhóm này nên kém chắc chắn hơn.
 
 ## 2.4. Chia tập dữ liệu
 
@@ -242,7 +250,7 @@ Logistic Regression ước lượng xác suất một đánh giá thuộc lớp 
 
 $$P(y=1\mid x)=\frac{1}{1+e^{-(w^{T}x+b)}}$$
 
-Trọng số w được học bằng cách cực tiểu hóa hàm mất mát entropy chéo kết hợp điều chuẩn L2. Tham số C điều khiển mức điều chuẩn: C càng nhỏ, điều chuẩn càng mạnh. Để kiểm tra lại cách hiểu thuật toán, nhóm tự viết phần huấn luyện bằng NumPy theo phương pháp hạ dốc (`src/logistic_numpy.py`). Bản tự viết đạt Macro F1 90,58% trên Test, so với 90,64% của scikit-learn, và cho cùng kết quả ở 2.117 trên 2.120 câu.
+Trọng số w được học bằng cách cực tiểu hóa hàm mất mát entropy chéo kết hợp điều chuẩn L2. Tham số C điều khiển mức điều chuẩn: C càng nhỏ, điều chuẩn càng mạnh. Để kiểm tra lại cách hiểu thuật toán, nhóm tự viết phần huấn luyện bằng NumPy theo phương pháp hạ dốc (`src/logistic_tu_viet.py`). Bản tự viết đạt Macro F1 90,58% trên Test, so với 90,64% của scikit-learn, và cho cùng kết quả ở 2.117 trên 2.120 câu.
 
 ### 3.2.3. Linear Support Vector Machine (LinearSVC)
 

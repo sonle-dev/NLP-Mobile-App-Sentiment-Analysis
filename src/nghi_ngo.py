@@ -25,7 +25,7 @@ def load(split):
         g = pd.read_csv(os.path.join(ROOT, 'reports', 'transformers', f'{name}_{split}_logits.csv'), dtype={'review_id': str})
         g[col] = g['logit_pos'] - g['logit_neg']
         df = df.merge(g[['review_id', col]], on='review_id', validate='1:1')
-    vec, lr = (joblib.load(os.path.join(ROOT, 'models', n + '.joblib')) for n in ('tfidf_vectorizer', 'best_sentiment_model'))
+    vec, lr = (joblib.load(os.path.join(ROOT, 'models', n + '.joblib')) for n in ('doi_chu_thanh_so', 'mo_hinh_khen_che'))
     df['lr'] = lr.decision_function(vec.transform(df['cleaned_content']))
     df['doan'] = (df['m'] > 0).astype(int)
     df['sai'] = df['doan'] != df['label']

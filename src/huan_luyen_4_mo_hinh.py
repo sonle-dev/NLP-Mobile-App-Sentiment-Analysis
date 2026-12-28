@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Module: train_models.py
+Module: huan_luyen_4_mo_hinh.py
 Muc dich: Huan luyen va danh gia mo hinh phan loai quan diem va 7 khia canh.
 Nguyen tac: sieu tham so chon bang 5-fold CV tren Train, thuat toan chon tren Validation,
             tap Test chi dung mot lan de bao cao.
-Chay: python src/train_models.py  (sau khi da chay src/clean_reviews.py)
+Chay: python src/huan_luyen_4_mo_hinh.py  (sau khi da chay src/lam_sach.py)
 """
 
 import json
@@ -165,16 +165,16 @@ def main():
 
     model_dir, report_dir = os.path.join(BASE_DIR, 'models'), os.path.join(BASE_DIR, 'reports')
     os.makedirs(model_dir, exist_ok=True)
-    joblib.dump(pipe.named_steps['clf'], os.path.join(model_dir, 'best_sentiment_model.joblib'))
-    joblib.dump(vec, os.path.join(model_dir, 'tfidf_vectorizer.joblib'))
-    joblib.dump(aspect, os.path.join(model_dir, 'best_aspect_model.joblib'))
+    joblib.dump(pipe.named_steps['clf'], os.path.join(model_dir, 'mo_hinh_khen_che.joblib'))
+    joblib.dump(vec, os.path.join(model_dir, 'doi_chu_thanh_so.joblib'))
+    joblib.dump(aspect, os.path.join(model_dir, 'mo_hinh_van_de.joblib'))
 
-    bench.to_csv(os.path.join(report_dir, 'model_benchmark_results.csv'), index=False)
-    cv_table.to_csv(os.path.join(report_dir, 'gridsearch_cv_results.csv'), index=False)
+    bench.to_csv(os.path.join(report_dir, 'diem_4_mo_hinh.csv'), index=False)
+    cv_table.to_csv(os.path.join(report_dir, 'thu_tham_so.csv'), index=False)
     errors = test.assign(pred=pred).query('pred != label')
     errors[['review_id', 'app_name', 'rating', 'content', 'label', 'pred', 'aspect_category']].to_csv(
-        os.path.join(report_dir, 'test_errors.csv'), index=False, encoding='utf-8-sig')
-    with open(os.path.join(report_dir, 'metrics.json'), 'w', encoding='utf-8') as f:
+        os.path.join(report_dir, 'cau_doan_sai.csv'), index=False, encoding='utf-8-sig')
+    with open(os.path.join(report_dir, 'ket_qua_chung.json'), 'w', encoding='utf-8') as f:
         json.dump({'best_model': best_name, 'params': fitted[best_name].best_params_,
                    'n_features': len(vec.vocabulary_), 'sizes': {k: len(v) for k, v in data.items()},
                    'test': scores(test['label'], pred), 'confusion_matrix': cm.tolist(),

@@ -1,5 +1,5 @@
 # Cap nhat muc luc, xuat PDF va kiem tra bang bi cat qua 2 trang (can Microsoft Word).
-# Dung: powershell -ExecutionPolicy Bypass -File scripts/export_pdf.ps1 [duong dan .docx]
+# Dung: powershell -ExecutionPolicy Bypass -File scripts/xuat_pdf.ps1 [duong dan .docx]
 param([string]$Docx = (Join-Path $PSScriptRoot '..\reports\BAO_CAO_HOC_MAY_NHOM_12.docx'))
 $Docx = (Resolve-Path $Docx).Path
 $word = New-Object -ComObject Word.Application

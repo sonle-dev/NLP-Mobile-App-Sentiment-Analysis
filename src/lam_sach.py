@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
-Module: clean_reviews.py
+Module: lam_sach.py
 Muc dich: Lam sach toan dien du lieu da an danh va chia tap Train/Val/Test 70/15/15.
-Dau vao:  data/app_reviews_anonymized.csv, data/label_overrides.csv
-Dau ra:   data/app_reviews_cleaned.(csv|xlsx), data/{train,val,test}.(csv|xlsx)
-Chay:     python src/anonymize_pii.py && python src/clean_reviews.py
+Dau vao:  data/du_lieu_an_danh.csv, data/nhan_da_sua.csv
+Dau ra:   data/du_lieu_sach.(csv|xlsx), data/{train,val,test}.(csv|xlsx)
+Chay:     python src/an_danh.py && python src/lam_sach.py
 """
 
 import os
@@ -15,7 +15,7 @@ import unicodedata
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from aspect_rules import classify_7_aspects
+from tu_khoa_van_de import classify_7_aspects
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BASE_DIR, "data")
@@ -151,14 +151,14 @@ def clean_dataset(df: pd.DataFrame, overrides: pd.DataFrame) -> pd.DataFrame:
 def main():
     from sklearn.model_selection import train_test_split
 
-    df = pd.read_csv(os.path.join(DATA_DIR, 'app_reviews_anonymized.csv'))
-    overrides = pd.read_csv(os.path.join(DATA_DIR, 'label_overrides.csv'), dtype={'review_id': str})
+    df = pd.read_csv(os.path.join(DATA_DIR, 'du_lieu_an_danh.csv'))
+    overrides = pd.read_csv(os.path.join(DATA_DIR, 'nhan_da_sua.csv'), dtype={'review_id': str})
     print(f"[*] Dau vao: {len(df):,} dong")
     clean = clean_dataset(df, overrides)
 
     train, temp = train_test_split(clean, test_size=0.30, random_state=42, stratify=clean['label'])
     val, test = train_test_split(temp, test_size=0.50, random_state=42, stratify=temp['label'])
-    for name, part in {'app_reviews_cleaned': clean, 'train': train, 'val': val, 'test': test}.items():
+    for name, part in {'du_lieu_sach': clean, 'train': train, 'val': val, 'test': test}.items():
         part.to_csv(os.path.join(DATA_DIR, f'{name}.csv'), index=False, encoding='utf-8-sig')
         part.to_excel(os.path.join(DATA_DIR, f'{name}.xlsx'), index=False)
         print(f"[v] {name}: {len(part):,} dong, nhan {part['label'].value_counts().sort_index().to_dict()}")

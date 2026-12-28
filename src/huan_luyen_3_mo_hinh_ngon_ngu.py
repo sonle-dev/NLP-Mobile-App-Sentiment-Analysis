@@ -5,7 +5,7 @@ Dung dung cach chia Train/Validation/Test cua du an. Epoch tot nhat duoc chon ba
 Macro F1 tren Validation; Test chi tinh mot lan o cuoi.
 
 Moi truong rieng (GPU AMD qua DirectML):
-    .venv_dml/Scripts/python -X utf8 src/train_transformers.py visobert --device dml
+    .venv_dml/Scripts/python -X utf8 src/huan_luyen_3_mo_hinh_ngon_ngu.py visobert --device dml
 Do toc do: them --bench 20
 """
 import argparse

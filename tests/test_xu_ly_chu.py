@@ -2,8 +2,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
-from anonymize_pii import mask_sensitive_patterns
-from clean_reviews import preprocess_text as clean_vietnamese_text
+from an_danh import mask_sensitive_patterns
+from lam_sach import preprocess_text as clean_vietnamese_text
 
 def test_lowercase_conversion():
     raw = "Ứng Dụng Rất Tuyệt Vời"

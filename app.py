@@ -17,7 +17,7 @@ import streamlit as st
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 import nghi_ngo  # noqa: E402
-from clean_reviews import normalize_content, preprocess_text  # noqa: E402
+from lam_sach import normalize_content, preprocess_text  # noqa: E402
 
 NEG, POS, UNK = 'Tiêu cực', 'Tích cực', 'Không đủ thông tin'
 COLOR = {NEG: '#c0504d', POS: '#3d8b5f', UNK: '#9aa0a8'}
@@ -44,12 +44,12 @@ def scale(values):
 @st.cache_resource
 def load_models():
     load = lambda n: joblib.load(os.path.join(ROOT, 'models', n + '.joblib'))
-    return load('tfidf_vectorizer'), load('best_sentiment_model'), load('best_aspect_model')
+    return load('doi_chu_thanh_so'), load('mo_hinh_khen_che'), load('mo_hinh_van_de')
 
 
 @st.cache_data
 def load_data():
-    df = pd.read_csv(os.path.join(ROOT, 'data', 'app_reviews_cleaned.csv'))
+    df = pd.read_csv(os.path.join(ROOT, 'data', 'du_lieu_sach.csv'))
     df['Quan điểm'] = df['label'].map({0: NEG, 1: POS})
     df['Khía cạnh'] = df['aspect_category'].map(ASPECTS)
     return df
@@ -57,9 +57,9 @@ def load_data():
 
 @st.cache_data
 def load_results():
-    with open(os.path.join(ROOT, 'reports', 'metrics.json'), encoding='utf-8') as f:
+    with open(os.path.join(ROOT, 'reports', 'ket_qua_chung.json'), encoding='utf-8') as f:
         metrics = json.load(f)
-    return metrics, pd.read_csv(os.path.join(ROOT, 'reports', 'model_benchmark_results.csv'))
+    return metrics, pd.read_csv(os.path.join(ROOT, 'reports', 'diem_4_mo_hinh.csv'))
 
 
 @st.cache_data

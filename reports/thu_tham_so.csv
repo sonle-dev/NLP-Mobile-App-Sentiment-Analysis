@@ -1,0 +1,26 @@
+Model,Params,CV Macro F1,Std
+Linear SVM (LinearSVC),"{""C"": 1.0, ""class_weight"": null}",0.9029548721116971,0.0044381237478714405
+Linear SVM (LinearSVC),"{""C"": 0.5, ""class_weight"": ""balanced""}",0.9020433064341324,0.005452691357121687
+Linear SVM (LinearSVC),"{""C"": 2.0, ""class_weight"": null}",0.9014506953151289,0.003769810668179581
+Linear SVM (LinearSVC),"{""C"": 0.5, ""class_weight"": null}",0.9013562684841926,0.003264318977845787
+Linear SVM (LinearSVC),"{""C"": 1.0, ""class_weight"": ""balanced""}",0.9011889915412858,0.006208531023909728
+Logistic Regression,"{""C"": 5.0, ""class_weight"": ""balanced""}",0.9005699613697526,0.006314949249383718
+Logistic Regression,"{""C"": 5.0, ""class_weight"": null}",0.9002885323834761,0.004091380908375605
+Logistic Regression,"{""C"": 2.0, ""class_weight"": ""balanced""}",0.8997906446776041,0.006159845124432609
+Linear SVM (LinearSVC),"{""C"": 2.0, ""class_weight"": ""balanced""}",0.899543894461131,0.006236525845565455
+Linear SVM (LinearSVC),"{""C"": 0.1, ""class_weight"": ""balanced""}",0.8981830905540139,0.004858166760169719
+Logistic Regression,"{""C"": 1.0, ""class_weight"": ""balanced""}",0.8972150772594907,0.005051774249721751
+Linear SVM (LinearSVC),"{""C"": 5.0, ""class_weight"": null}",0.8960698222341152,0.005214632602154156
+Linear SVM (LinearSVC),"{""C"": 5.0, ""class_weight"": ""balanced""}",0.8932061141047912,0.006983813281403119
+Logistic Regression,"{""C"": 0.5, ""class_weight"": ""balanced""}",0.8917788673713499,0.004554329870494663
+Logistic Regression,"{""C"": 2.0, ""class_weight"": null}",0.8871250763878381,0.007954677133743534
+Logistic Regression,"{""C"": 0.1, ""class_weight"": ""balanced""}",0.8844120655058632,0.003171842073654224
+Random Forest,"{""max_depth"": null}",0.8766484571502591,0.005567365521280392
+Linear SVM (LinearSVC),"{""C"": 0.1, ""class_weight"": null}",0.871420401661941,0.0029308775730515326
+Logistic Regression,"{""C"": 1.0, ""class_weight"": null}",0.8708509914462512,0.004081736075782
+Multinomial Naive Bayes,"{""alpha"": 0.1}",0.8678779111681638,0.002776040870473462
+Logistic Regression,"{""C"": 0.5, ""class_weight"": null}",0.8445933596853694,0.003575563862485251
+Multinomial Naive Bayes,"{""alpha"": 0.5}",0.8381542722271295,0.0059074971282832315
+Multinomial Naive Bayes,"{""alpha"": 1.0}",0.7978440827726974,0.004288522930935587
+Random Forest,"{""max_depth"": 30}",0.7628604843858238,0.007523426406789245
+Logistic Regression,"{""C"": 0.1, ""class_weight"": null}",0.7184389193409191,0.009154393108751595

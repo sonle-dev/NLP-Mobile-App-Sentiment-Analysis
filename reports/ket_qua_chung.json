@@ -1,0 +1,86 @@
+{
+  "best_model": "Logistic Regression",
+  "params": {
+    "clf__C": 5.0,
+    "clf__class_weight": "balanced"
+  },
+  "n_features": 24439,
+  "sizes": {
+    "train": 9892,
+    "val": 2120,
+    "test": 2120
+  },
+  "test": {
+    "Accuracy": 0.9278301886792453,
+    "Precision": 0.9056565279333859,
+    "Recall": 0.9070853272166373,
+    "Macro F1": 0.9063673168936327
+  },
+  "confusion_matrix": [
+    [
+      1491,
+      78
+    ],
+    [
+      75,
+      476
+    ]
+  ],
+  "aspect": {
+    "Bao_mat_Va_Xac_thuc": {
+      "precision": 0.9395973154362416,
+      "recall": 0.9150326797385621,
+      "f1-score": 0.9271523178807947,
+      "support": 153.0
+    },
+    "Dich_vu_Va_CSKH": {
+      "precision": 0.9622641509433962,
+      "recall": 0.7846153846153846,
+      "f1-score": 0.864406779661017,
+      "support": 65.0
+    },
+    "Giao_dich_Thanh_toan": {
+      "precision": 0.9206349206349206,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.928,
+      "support": 310.0
+    },
+    "Hieu_nang_Va_Loi_Ky_thuat": {
+      "precision": 0.9470198675496688,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.89375,
+      "support": 169.0
+    },
+    "Quang_cao_Va_Thong_bao": {
+      "precision": 0.9318181818181818,
+      "recall": 0.8913043478260869,
+      "f1-score": 0.9111111111111111,
+      "support": 46.0
+    },
+    "Trai_nghiem_Tong_the": {
+      "precision": 0.9450757575757576,
+      "recall": 0.9765166340508806,
+      "f1-score": 0.960538979788258,
+      "support": 1022.0
+    },
+    "Van_chuyen_Va_Dat_xe": {
+      "precision": 0.9573863636363636,
+      "recall": 0.9492957746478873,
+      "f1-score": 0.9533239038189534,
+      "support": 355.0
+    },
+    "accuracy": 0.9433962264150944,
+    "macro avg": {
+      "precision": 0.94339950822779,
+      "recall": 0.8997717911429127,
+      "f1-score": 0.9197547274657335,
+      "support": 2120.0
+    },
+    "weighted avg": {
+      "precision": 0.9435622461239409,
+      "recall": 0.9433962264150944,
+      "f1-score": 0.9428190705774371,
+      "support": 2120.0
+    }
+  }
+}
